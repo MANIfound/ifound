@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30i";
+const IFOUND_VERSION = "2026-11-30j";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -148,6 +148,7 @@ async function laddaKonto() {
       namn: profil?.namn || user.user_metadata?.namn || "",
       presentation: profil?.presentation || "",
       anvandarnamn: profil?.anvandarnamn || "",
+      vill_claima: user.user_metadata?.vill_claima || null,
       ar_admin: !!profil?.ar_admin,
     };
     if (KONTO.id !== fore) await flyttaTillKonto();   // ny inloggning, inte en uppdatering
@@ -4445,6 +4446,7 @@ function openAuthModal(tab = 'login', regText = null) {
     if (arAdmin()) currentView = "admin";
     else if (currentView === "welcome" || currentView === "feed") currentView = "dashboard";
     render();
+    fortsattVantandeClaim();
   };
 
   document.getElementById("regBtn").onclick = async () => {
@@ -4462,7 +4464,7 @@ function openAuthModal(tab = 'login', regText = null) {
       if (ledig === "upptaget") { btn.disabled = false; btn.textContent = "Skapa gratis konto"; authFel("regFel", `Användarnamnet @${escapeHtmlBasic(name)} är redan taget. Välj ett annat.`); return; }
     } catch {}
     const { data, error } = await sbKlient().auth.signUp({
-      email, password: pass, options: { data: { namn: name, anvandarnamn: name }, emailRedirectTo: APP_URL },
+      email, password: pass, options: { data: { namn: name, anvandarnamn: name, ...(hamtaVantandeClaim() ? { vill_claima: hamtaVantandeClaim() } : {}) }, emailRedirectTo: APP_URL },
     });
     const finnsRedan = `Det finns redan ett konto på den e-posten.
           <div class="auth-fel-val"><button type="button" onclick="tillInloggning()">Logga in i stället</button></div>`;
@@ -4500,6 +4502,7 @@ function openAuthModal(tab = 'login', regText = null) {
 
     // Landa på Min sida så välkomstflödet (rollvalet) visas direkt.
     currentView = "dashboard"; render();
+    fortsattVantandeClaim();
   };
 }
 
@@ -6043,6 +6046,14 @@ function renderDashboard() {
             </div>
             <div class="page-sub">${sub}</div>
 
+            ${loadState().claimStatus === "pending" && loadState().ownerParcelId ? `
+            <div class="granskas-kort">
+              <i class="ti ti-hourglass" aria-hidden="true"></i>
+              <div>
+                <strong>Vi granskar att du äger ${escapeHtmlBasic(loadState().parcelNames?.[loadState().ownerParcelId] || "fastigheten")}</strong>
+                <span>Tills du är godkänd ser du inga meddelanden eller intressenter, och ingenting du gör här syns för andra. Du kan förbereda önskepris och bilder under tiden. Ladda upp ett dokument som visar att du äger fastigheten, så går det fortare.</span>
+              </div>
+            </div>` : ""}
             <div class="vagar">
               <button class="vag" onclick="navigate('map')">
                 <span class="vag-ikon"><i class="ti ti-map-2" aria-hidden="true"></i></span>
@@ -8578,13 +8589,47 @@ function closeMapAreaCard() {
 }
 
 
+// Ett hus man ville claima innan man hade konto. Sparas lokalt och i kontots
+// metadata (om bekräftelselänken öppnas i en annan webbläsare).
+const VANTANDE_CLAIM = "ifound_vantande_claim";
+function hamtaVantandeClaim() {
+  try {
+    const v = JSON.parse(localStorage.getItem(VANTANDE_CLAIM) || "null");
+    if (v?.pid && Date.now() - (v.t || 0) < 14 * 86400000) return v;
+  } catch {}
+  return KONTO?.vill_claima?.pid ? KONTO.vill_claima : null;
+}
+async function fortsattVantandeClaim() {
+  if (!KONTO) return;
+  const v = hamtaVantandeClaim();
+  if (!v) return;
+  try { localStorage.removeItem(VANTANDE_CLAIM); } catch {}
+  if (KONTO.vill_claima) { KONTO.vill_claima = null; sbKlient().auth.updateUser({ data: { vill_claima: null } }).catch(() => {}); }
+  await hamtaMittAgarskap();
+  const aktiv = MITT_AGARSKAP && (MITT_AGARSKAP.status === "pending" || MITT_AGARSKAP.status === "verified");
+  if (aktiv) return;   // har redan ett ägarskap
+  // Den som kom hit för att claima är ägare — hoppa över rollfrågan.
+  if (!getProfile().role) { saveProfile({ role: "owner" }); sparaRollPaServern("owner"); }
+  setTimeout(() => {
+    closeWelcomeFlow();
+    if (currentView === "dashboard") render();
+    setTimeout(() => { closeWelcomeFlow(); openClaimModal({ pid: v.pid, name: v.name }); }, 150);
+  }, 300);
+}
+
 function openClaimModal(fastighet) {
   const existing = document.getElementById('claim-modal-overlay');
   if (existing) existing.remove();
 
   if (!KONTO) {
-    openAuthModal('reg');
-    toast("Skapa ett konto för att ansöka om din fastighet.");
+    // Kom ihåg huset genom registrering och e-postbekräftelse (30 nov 2026).
+    if (fastighet?.pid) {
+      try { localStorage.setItem(VANTANDE_CLAIM, JSON.stringify({ pid: String(fastighet.pid), name: fastighet.name || "", t: Date.now() })); } catch {}
+      openAuthModal('reg', `Skapa ett gratis konto, så fortsätter du med ${escapeHtmlBasic(fastighet.name || "din fastighet")} direkt efteråt.`);
+    } else {
+      openAuthModal('reg');
+      toast("Skapa ett konto för att ansöka om din fastighet.");
+    }
     return;
   }
   // Utan vald fastighet: till kartan i ägarläge. Beteckningen skrivs aldrig
@@ -10019,6 +10064,7 @@ window.addEventListener("keydown", ev => {
   // Olästa meddelanden: en rad när man kommer in, ingen e-post ännu.
   kontoKlart.then(async () => {
     if (!KONTO) return;
+    fortsattVantandeClaim();
     await hamtaMinaSamtal();
     const n = olastaTotalt();
     if (n) toast(`Du har ${n} ${n === 1 ? "oläst meddelande" : "olästa meddelanden"} — se Min sida.`);

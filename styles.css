@@ -2119,3 +2119,4 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .bevis-info a { color: var(--green-600); font-weight: 600; }
 .bevis-snart { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
 .bevis-snart i { color: var(--green-600); font-size: 16px; }
+.ritlist-byt { display: block; margin-top: 3px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--green-600); text-decoration: underline; }

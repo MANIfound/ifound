@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30k";
+const IFOUND_VERSION = "2026-11-30l";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -180,6 +180,29 @@ function tillInloggning() {
   const f = document.getElementById("loginEmail");
   if (f && !f.value) f.value = epost;
   document.getElementById("loginPass")?.focus();
+}
+
+// Efter registreringen (30 nov 2026): en ruta som ligger kvar tills man
+// stänger den. Förut kom en toast som försvann efter några sekunder.
+function visaBekraftaEpost(email) {
+  visaInforuta({
+    ikon: "ti-mail",
+    rubrik: "Bekräfta din e-post",
+    punkter: [
+      `Vi har skickat ett mejl till <strong>${escapeHtmlBasic(email)}</strong>.`,
+      "Klicka på länken i mejlet för att aktivera kontot. Du kommer då tillbaka hit, inloggad.",
+      "Inget mejl efter några minuter? Titta i skräpposten — avsändaren är noreply@ifound.se.",
+    ],
+    cta: {
+      text: "Skicka mejlet igen",
+      inte: "Okej, jag kollar mejlen",
+      gor: async () => {
+        const { error } = await sbKlient().auth.resend({ type: "signup", email, options: { emailRedirectTo: APP_URL } });
+        if (error) toast(/rate|seconds|too many/i.test(error.message || "") ? "Vänta en minut innan du skickar igen." : "Kunde inte skicka just nu. Försök igen om en stund.");
+        else { toast("Mejlet är skickat igen."); visaBekraftaEpost(email); }
+      },
+    },
+  });
 }
 
 // Från felrutan vid inloggning: byt till registrering med e-posten ifylld.
@@ -4438,7 +4461,8 @@ function openAuthModal(tab = 'login', regText = null) {
             <button type="button" onclick="tillRegistrering()">Har du inget konto? Skapa ett gratis</button>
           </div>`);
       } else if (/email not confirmed/i.test(m)) {
-        authFel("loginFel", "Du har inte bekräftat din e-post än. Klicka på länken i mejlet från ifound — titta i skräpposten om du inte hittar det.");
+        authFel("loginFel", `Du har inte bekräftat din e-post än. Klicka på länken i mejlet från ifound — titta i skräpposten om du inte hittar det.
+          <div class="auth-fel-val"><button type="button" onclick="closeAuthModal(); visaBekraftaEpost(${escapeHtmlBasic(JSON.stringify(email))})">Skicka mejlet igen</button></div>`);
       } else {
         authFel("loginFel", escapeHtmlBasic(kontoFel(error)));
       }
@@ -4491,7 +4515,7 @@ function openAuthModal(tab = 'login', regText = null) {
     if (!data?.session) {
       // Servern kräver bekräftelse via e-post (när det slås på igen).
       closeAuthModal();
-      toast("Nästan klart — vi har skickat en länk till " + email + ". Klicka på den för att aktivera kontot.");
+      visaBekraftaEpost(email);
       return;
     }
     localStorage.removeItem(LS_SESSION);
@@ -7349,41 +7373,21 @@ function startByggbar(nytt = false) {
   _byggRitning = { handler: null, lager: L.featureGroup().addTo(map) };
   map.on(L.Draw.Event.CREATED, onByggDrawCreated);
 
-  openPanel(`
-    <button class="panel-close" id="byggStang" aria-label="Stäng">✕</button>
-    <div class="panel-eyebrow">Var går det att bygga?</div>
-    <div class="panel-name" style="font-size:15px;">Rita området du är intresserad av</div>
-    <div style="margin:12px 0;padding:12px;background:var(--green-50);border-radius:10px;font-size:13px;color:var(--ink-soft);line-height:1.6;">
-      Vi letar upp tomter som är stora nog för ett hus till, lucktomter och obebyggd mark — och sorterar bort det som ligger i naturreservat eller inom strandskydd. Högst 5 km², ungefär en stadsdel.
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button id="byggPoly" class="panel-btn" style="flex:1;background:var(--green-600);color:#fff;border-color:var(--green-600);">
-        <i class="ti ti-vector-triangle"></i> Rita fritt
-      </button>
-      <button id="byggRekt" class="panel-btn" style="flex:1;"><i class="ti ti-rectangle"></i> Rektangel</button>
-    </div>
-    <div id="byggStatus" style="font-size:12px;color:var(--ink-muted);text-align:center;margin-top:10px;min-height:20px;"></div>
-  `);
-  document.getElementById("byggStang").onclick = () => { rensaByggbar(); closePanel(); };
-  const starta = (Typ, opts, text) => {
+  const starta = (fritt) => {
     try { _byggRitning?.handler?.disable(); } catch {}
-    const h = new Typ(map, opts);
+    const h = fritt
+      ? new L.Draw.Polygon(map, { allowIntersection: false, showArea: false, shapeOptions: _byggStil })
+      : new L.Draw.Rectangle(map, { shapeOptions: _byggStil });
     h.enable();
     if (_byggRitning) _byggRitning.handler = h;
-    // Panelen krymper till en list, så att hela kartan går att rita på.
-    openPanel(`
-      <div class="bygg-mini">
-        <i class="ti ti-pencil" aria-hidden="true" style="font-size:18px;color:var(--green-600);"></i>
-        <span style="flex:1;">${text}</span>
-        <button class="panel-btn" id="byggAvbryt" style="flex:none;">Avbryt</button>
-      </div>`, "panel-mini");
+    openPanel(ritlistHtml("bygg",
+      fritt ? "Tryck ut hörnen. Avsluta på första punkten. Vi letar tomter i området (högst 5 km²)."
+            : "Dra över området där du vill hitta tomter (högst 5 km², ungefär en stadsdel).",
+      fritt ? "Dra en rektangel i stället" : "Rita en egen form i stället"), "panel-mini");
     document.getElementById("byggAvbryt").onclick = () => { rensaByggbar(); closePanel(); };
+    document.getElementById("byggByt").onclick = () => starta(!fritt);
   };
-  document.getElementById("byggPoly").onclick = () =>
-    starta(L.Draw.Polygon, { allowIntersection: false, showArea: false, shapeOptions: _byggStil },
-           "Tryck ut hörnen. Avsluta på första punkten.");
-  document.getElementById("byggRekt").onclick = () =>
-    starta(L.Draw.Rectangle, { shapeOptions: _byggStil }, "Dra med fingret över området.");
+  starta(false);
 }
 
 async function onByggDrawCreated(e) {
@@ -7711,39 +7715,33 @@ function startDrawWatch() {
   _bevakningRitning = { handler: null, lager: L.featureGroup().addTo(map) };
   map.on(L.Draw.Event.CREATED, onWatchDrawCreated);
 
-  openPanel(`
-    <button class="panel-close" id="cancelWatchBtn">✕</button>
-    <div class="panel-eyebrow">Bevaka ett område</div>
-    <div class="panel-name" style="font-size:15px;">Rita området du vill hålla koll på</div>
-    <div style="margin:12px 0;padding:12px;background:var(--green-50);border-radius:10px;font-size:13px;color:var(--green-900);line-height:1.6;">
-      Ett kvarter, en gata, en by. På Min sida ser du sedan de mest gillade husen där och vad som hänt sedan du var inne senast.
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button id="watchPolyBtn" class="panel-btn" style="flex:1;background:var(--green-600);color:#fff;border-color:var(--green-600);">
-        <i class="ti ti-vector-triangle"></i> Rita fritt
-      </button>
-      <button id="watchRectBtn" class="panel-btn" style="flex:1;">
-        <i class="ti ti-rectangle"></i> Rektangel
-      </button>
-    </div>
-    <div id="watchStatus" style="font-size:12px;color:var(--ink-muted);text-align:center;margin-top:10px;min-height:20px;"></div>
-  `);
-
-  document.getElementById("cancelWatchBtn").onclick = () => { stopDrawWatch(); closePanel(); };
-  const starta = (Typ, opts, text) => {
+  // Ritningen startar direkt som rektangel (30 nov 2026). Förut fick man
+  // först välja sätt i en panel, och det var oklart att det krävdes två klick.
+  const starta = (fritt) => {
     try { _bevakningRitning?.handler?.disable(); } catch {}
-    const h = new Typ(map, opts);
+    const h = fritt
+      ? new L.Draw.Polygon(map, { allowIntersection: false, showArea: false, shapeOptions: _bevakningStil })
+      : new L.Draw.Rectangle(map, { shapeOptions: _bevakningStil });
     h.enable();
     if (_bevakningRitning) _bevakningRitning.handler = h;
-    const st = document.getElementById("watchStatus");
-    if (st) st.textContent = text;
+    openPanel(ritlistHtml("watch",
+      fritt ? "Tryck ut hörnen på kartan. Avsluta genom att trycka på första punkten igen."
+            : "Dra med fingret (eller musen) över området du vill bevaka.",
+      fritt ? "Dra en rektangel i stället" : "Rita en egen form i stället"), "panel-mini");
+    document.getElementById("watchAvbryt").onclick = () => { stopDrawWatch(); closePanel(); };
+    document.getElementById("watchByt").onclick = () => starta(!fritt);
   };
-  document.getElementById("watchPolyBtn").onclick = () =>
-    starta(L.Draw.Polygon, { allowIntersection: false, showArea: false, shapeOptions: _bevakningStil },
-           "Klicka ut hörnen. Klicka på första punkten för att avsluta.");
-  document.getElementById("watchRectBtn").onclick = () =>
-    starta(L.Draw.Rectangle, { shapeOptions: _bevakningStil },
-           "Klicka och dra över området.");
+  starta(false);
+}
+
+// Smal list längst ner medan man ritar: instruktion, byt sätt, avbryt.
+function ritlistHtml(prefix, text, bytText) {
+  return `
+    <div class="bygg-mini">
+      <i class="ti ti-pencil" aria-hidden="true" style="font-size:18px;color:var(--green-600);"></i>
+      <span style="flex:1;">${text}<button class="ritlist-byt" id="${prefix}Byt">${bytText}</button></span>
+      <button class="panel-btn" id="${prefix}Avbryt" style="flex:none;">Avbryt</button>
+    </div>`;
 }
 
 function onWatchDrawCreated(e) {

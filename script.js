@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30d";
+const IFOUND_VERSION = "2026-11-30e";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -4334,9 +4334,10 @@ function openAuthModal(tab = 'login', regText = null) {
     await laddaKonto();
     closeAuthModal();
     toast(KONTO?.namn ? `Välkommen tillbaka, ${KONTO.namn.split(" ")[0]}!` : "Inloggad!");
-    // Stanna där man var (förut: Utforska, som är pausad).
+    // Från startsidan (eller Utforska): till Min sida. Mitt i något annat
+    // (ett hus på kartan, guiden) stannar man där man var.
     if (arAdmin()) currentView = "admin";
-    else if (UTFORSKA_PA && currentView === "welcome") currentView = "feed";
+    else if (currentView === "welcome" || currentView === "feed") currentView = "dashboard";
     render();
   };
 
@@ -5899,6 +5900,7 @@ function renderDashboard() {
           <div class="nav-greeting">Hej, ${user?.name || ""}!</div>
         </div>
         <div class="nav-center">
+          <button class="nav-tab" onclick="navigate('welcome')">Hem</button>
           <button class="nav-tab active" onclick="navigate('dashboard')">Min sida</button>
           ${UTFORSKA_PA ? `<button class="nav-tab" onclick="navigate('feed')">Utforska</button>` : ""}
           <button class="nav-tab" onclick="currentView='map';render();">Karta</button>
@@ -5930,6 +5932,24 @@ function renderDashboard() {
               ${role ? `<button class="role-chip" onclick="reopenRolePicker()"><i class="ti ${ROLES[role].icon}"></i> ${roleLabel} <i class="ti ti-chevron-down" style="font-size:12px;opacity:.6;"></i></button>` : ""}
             </div>
             <div class="page-sub">${sub}</div>
+
+            <div class="vagar">
+              <button class="vag" onclick="navigate('map')">
+                <span class="vag-ikon"><i class="ti ti-map-2" aria-hidden="true"></i></span>
+                <span class="vag-text"><strong>Hitta huset du inte kan glömma</strong><em>Sök eller zooma in på kartan. Gilla eller visa intresse, så får ägaren veta.</em></span>
+                <i class="ti ti-arrow-right vag-pil" aria-hidden="true"></i>
+              </button>
+              <button class="vag" onclick="openByggbar()">
+                <span class="vag-ikon"><i class="ti ti-home-plus" aria-hidden="true"></i></span>
+                <span class="vag-text"><strong>Var går det att bygga?</strong><em>Rita ett område och se färdiga tomter och var en avstyckning är trolig.</em></span>
+                <i class="ti ti-arrow-right vag-pil" aria-hidden="true"></i>
+              </button>
+              <button class="vag" onclick="navigate('welcome')">
+                <span class="vag-ikon"><i class="ti ti-flame" aria-hidden="true"></i></span>
+                <span class="vag-text"><strong>Se vad som händer just nu</strong><em>Husen med mest intresse, och hur ifound fungerar.</em></span>
+                <i class="ti ti-arrow-right vag-pil" aria-hidden="true"></i>
+              </button>
+            </div>
 
             ${allDone ? "" : `
             <div class="setup-card">
@@ -6147,7 +6167,7 @@ function renderDashboard() {
             </div>
             <div class="card">
               <div class="card-title">Snabblänkar</div>
-              <button class="quick-btn" onclick="navigate('map')"><i class="ti ti-map-2"></i> Utforska karta</button>
+              <button class="quick-btn" onclick="navigate('map')"><i class="ti ti-map-2"></i> Till kartan</button>
               <button class="quick-btn" onclick="toast('Inställningar kommer snart!')"><i class="ti ti-settings"></i> Kontoinställningar</button>
             </div>
           </div>
@@ -9882,7 +9902,7 @@ window.addEventListener("keydown", ev => {
     kontoKlart.then(() => {
       if (!KONTO) return;
       if (arAdmin()) currentView = "admin";
-      else if (currentView === "welcome" && UTFORSKA_PA) currentView = "feed";
+      else if (currentView === "welcome") currentView = "dashboard";   // inloggad: Min sida först
       render();
     });
   }

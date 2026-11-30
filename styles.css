@@ -2069,3 +2069,14 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .auth-fel-val { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
 .auth-fel-val button { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--green-600); text-decoration: underline; }
 .toast { z-index: 10050; }
+
+/* Vägvisare på Min sida (30 nov 2026) */
+.vagar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.vag { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border-radius: 16px; border: 1px solid rgba(17,24,39,.08); background: #fff; cursor: pointer; font-family: var(--font-body); color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+.vag:hover { border-color: var(--green-600); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+.vag-ikon { width: 42px; height: 42px; border-radius: 12px; background: var(--green-100); color: var(--green-600); display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+.vag-text { flex: 1; min-width: 0; }
+.vag-text strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.vag-text em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; margin-top: 3px; }
+.vag-pil { color: var(--ink-muted); font-size: 17px; flex-shrink: 0; }
+@media (max-width: 900px) { .vagar { grid-template-columns: 1fr; } }

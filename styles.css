@@ -2044,3 +2044,21 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
   .panel.panel-mini { padding: 12px 14px calc(12px + var(--tabbar-h, 62px) + env(safe-area-inset-bottom, 0px)); max-height: none; }
   .panel.panel-bygg { max-height: 46vh; max-height: 46dvh; }
 }
+
+/* Sökförslag på startsidan (30 nov 2026) */
+.hero-search { position: relative; }
+.hero-forslag {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60;
+  background: #fff; border-radius: 13px; padding: 6px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  max-height: 340px; overflow-y: auto; text-align: left;
+}
+.hero-forslag[hidden] { display: none; }
+.hero-forslag-rad {
+  display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 9px; cursor: pointer;
+}
+.hero-forslag-rad:hover, .hero-forslag-rad.aktiv { background: var(--green-50, #FFF4F5); }
+.hero-forslag-rad > i { font-size: 17px; color: var(--green-600); flex-shrink: 0; }
+.hero-forslag-namn { display: block; font-size: 15px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-forslag-typ { display: block; font-size: 12px; color: var(--ink-muted); }
+.hero-forslag-tom { padding: 12px; font-size: 13px; color: var(--ink-muted); }

@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-25a";
+const IFOUND_VERSION = "2026-11-30b";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -4768,8 +4768,9 @@ function renderWelcome() {
             <p class="hero-lead">Varje fastighet finns här, inte bara de som annonseras. Visa intresse för huset du fastnat för — eller se vad folk tycker om ditt eget.</p>
             <div class="hero-search" id="landingSearchWrap">
               <i class="ti ti-search" aria-hidden="true"></i>
-              <input id="landingSearch" placeholder="Sök adress eller fastighet..." />
+              <input id="landingSearch" placeholder="Sök adress eller fastighet..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="landingForslag" />
               <button id="landingSearchBtn">Sök</button>
+              <div class="hero-forslag" id="landingForslag" role="listbox" hidden></div>
             </div>
             <div class="hero-chips-wrap" id="heroChipsWrap">
               <div class="hero-chips" id="heroChips">
@@ -4780,7 +4781,7 @@ function renderWelcome() {
                   const recent = JSON.parse(localStorage.getItem('ifound_recent_searches') || '[]');
                   if (!recent.length) return '';
                   return recent.slice(0,3).map(q =>
-                    '<button class="chip" title="' + q.replace(/"/g,'&quot;') + '" onclick="currentView=\'feed\';render();">' + q + '</button>'
+                    '<button class="chip" title="' + escapeHtmlBasic(q) + '" data-q="' + escapeHtmlBasic(q) + '" onclick="sokFranStart(this.dataset.q)">' + escapeHtmlBasic(q) + '</button>'
                   ).join('');
                 })()}
               </div>
@@ -5010,34 +5011,11 @@ function renderWelcome() {
     const type = window._landingType && window._landingType !== "Alla typer" ? window._landingType : null;
     if (type) localStorage.setItem("ifound_type_filter", type); else localStorage.removeItem("ifound_type_filter");
     if (!q) { currentView = "map"; render(); return; }
-    // Save to recent searches
-    const recent = JSON.parse(localStorage.getItem('ifound_recent_searches') || '[]');
-    const updated = [q, ...recent.filter(r => r !== q)].slice(0, 5);
-    localStorage.setItem('ifound_recent_searches', JSON.stringify(updated));
-    // Go to map and trigger area search
-    currentView = "map";
-    render();
-    setTimeout(() => {
-      // Invalidate map size after render
-      if (typeof map !== 'undefined' && map) {
-        try { map.invalidateSize(); } catch {}
-      }
-      const searchInput = document.getElementById("addressSearch");
-      if (searchInput) {
-        searchInput.value = q;
-        const event = new Event("input", { bubbles: true });
-        searchInput.dispatchEvent(event);
-        setTimeout(() => {
-          const first = document.querySelector("#searchDropdown [data-idx]");
-          if (first) first.click();
-        }, 900);
-      }
-    }, 500);
+    sokFranStart(q);
   };
 
-  document.getElementById("landingSearch").addEventListener("keydown", e => {
-    if (e.key === "Enter") document.getElementById("landingSearchBtn").click();
-  });
+  kopplaSokforslag(document.getElementById("landingSearch"), document.getElementById("landingForslag"),
+                   () => document.getElementById("landingSearchBtn").click());
 
   initHeroChipsOverflow();
 
@@ -8046,6 +8024,124 @@ async function feedSearch(query, dropdown, input) {
 // =========================
 const SOK_ETIKETT = { fastighet: "Fastighet", adress: "Adress", gata: "Gata", ort: "Ort" };
 
+// Sök från startsidan (knappen eller en tidigare sökning): öppna kartan,
+// sök direkt och gå till första träffen. Förut fylldes kartans sökfält i
+// och första förslaget klickades efter en fast väntan — kom svaret senare
+// hände ingenting.
+function sokFranStart(q) {
+  q = String(q || "").trim();
+  if (!q) return;
+  try {
+    const recent = JSON.parse(localStorage.getItem("ifound_recent_searches") || "[]");
+    localStorage.setItem("ifound_recent_searches", JSON.stringify([q, ...recent.filter(r => r !== q)].slice(0, 5)));
+  } catch {}
+  oppnaKartanOch(async (input, dropdown) => {
+    input.value = q;
+    await mapSearch(q, dropdown, input);
+    const forsta = (window._sokTraffar || [])[0];
+    if (forsta && dropdown.querySelector("[data-idx]")) valjSokTraff(forsta);
+  });
+}
+
+// Byt till kartan och kör fn när kartan och sökfältet finns.
+function oppnaKartanOch(fn) {
+  currentView = "map";
+  render();
+  let forsok = 0;
+  const vanta = setInterval(() => {
+    const input = document.getElementById("addressSearch");
+    const dropdown = document.getElementById("searchDropdown");
+    if (!(map && input && dropdown)) { if (++forsok > 40) clearInterval(vanta); return; }
+    clearInterval(vanta);
+    try { map.invalidateSize(); } catch {}
+    fn(input, dropdown);
+  }, 100);
+}
+
+// Förslag medan man skriver i startsidans sökfält (30 nov 2026). Samma
+// sökning som kartan. Klick eller Enter på ett förslag går direkt till det.
+function kopplaSokforslag(input, lista, vidEnter) {
+  if (!input || !lista) return;
+  let timer = null, nr = 0, traffar = [], vald = -1;
+  const stang = () => { lista.hidden = true; vald = -1; input.setAttribute("aria-expanded", "false"); };
+  const markera = () => lista.querySelectorAll(".hero-forslag-rad").forEach((el, i) => el.classList.toggle("aktiv", i === vald));
+  const valj = h => {
+    stang();
+    try {
+      const recent = JSON.parse(localStorage.getItem("ifound_recent_searches") || "[]");
+      localStorage.setItem("ifound_recent_searches", JSON.stringify([h.namn, ...recent.filter(r => r !== h.namn)].slice(0, 5)));
+    } catch {}
+    oppnaKartanOch(inp => { inp.value = h.namn; valjSokTraff(h); });
+  };
+  const visa = () => {
+    if (!traffar.length) {
+      lista.innerHTML = `<div class="hero-forslag-tom">Inga träffar. Sökningen täcker Skåne än så länge.</div>`;
+    } else {
+      lista.innerHTML = traffar.map((h, i) => `
+        <div class="hero-forslag-rad" role="option" data-i="${i}">
+          <i class="ti ${h.typ === "fastighet" ? "ti-home" : "ti-map-pin"}" aria-hidden="true"></i>
+          <span style="min-width:0;">
+            <span class="hero-forslag-namn ${h.typ === "fastighet" ? "beteckning" : ""}">${escapeHtmlBasic(h.namn || "")}</span>
+            <span class="hero-forslag-typ">${SOK_ETIKETT[h.typ] || ""}${h.plats ? " · " + escapeHtmlBasic(h.plats) : ""}</span>
+          </span>
+        </div>`).join("");
+    }
+    lista.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 2) { stang(); return; }
+    timer = setTimeout(async () => {
+      const mitt = ++nr;
+      let h = [];
+      try { h = await sokSmart(q); } catch {}
+      if (mitt !== nr || input.value.trim() !== q) return;   // ett nyare svar är på väg
+      traffar = h.slice(0, 6); vald = -1;
+      visa();
+    }, 220);
+  });
+  input.addEventListener("keydown", e => {
+    if (!lista.hidden && traffar.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      vald = (vald + (e.key === "ArrowDown" ? 1 : -1) + traffar.length) % traffar.length;
+      markera();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!lista.hidden && vald >= 0 && traffar[vald]) valj(traffar[vald]);
+      else { stang(); vidEnter?.(); }
+    } else if (e.key === "Escape") stang();
+  });
+  // mousedown i stället för click, så att fältet inte hinner tappa fokus först
+  lista.addEventListener("mousedown", e => {
+    const rad = e.target.closest(".hero-forslag-rad");
+    if (!rad) return;
+    e.preventDefault();
+    const h = traffar[parseInt(rad.dataset.i, 10)];
+    if (h) valj(h);
+  });
+  input.addEventListener("blur", () => setTimeout(stang, 150));
+  input.addEventListener("focus", () => { if (traffar.length && input.value.trim().length >= 2) visa(); });
+}
+
+// Sökning som tål ort efter adressen: "Juligatan 2, Helsingborg" och
+// "Juligatan 2 Helsingborg" provas också utan orten.
+async function sokSmart(q) {
+  let hits = await sokIfound(q);
+  if (hits.length) return hits;
+  const varianter = [];
+  if (q.includes(",")) varianter.push(q.split(",")[0].trim());
+  const utanOrt = q.replace(/,/g, " ").trim().replace(/\s+[A-Za-zÅÄÖåäöÉé-]{3,}$/, "");
+  if (/\d/.test(utanOrt) && utanOrt !== q) varianter.push(utanOrt.trim());
+  for (const v of varianter) {
+    if (!v || v === q) continue;
+    hits = await sokIfound(v);
+    if (hits.length) return hits;
+  }
+  return [];
+}
+
 async function sokIfound(q) {
   const res = await fetch(`${API_BASE_URL}/rest/v1/rpc/sok`, {
     method: "POST",
@@ -8079,7 +8175,7 @@ async function mapSearch(query, dropdown, input) {
   dropdown.innerHTML = '<div style="padding:12px 16px;font-size:12px;color:var(--ink-muted);">Söker...</div>';
 
   let hits = [];
-  try { hits = await sokIfound(query); }
+  try { hits = await sokSmart(query); }
   catch (err) { console.warn("[ifound] Sökningen mot egen server misslyckades:", err.message); }
 
   // Betan täcker bara Skåne. Nominatim tog förut över här, men gav bara

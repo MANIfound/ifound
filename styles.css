@@ -2090,3 +2090,14 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .wish-val-alt strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .wish-val-alt strong i { color: var(--green-600); margin-right: 3px; }
 .wish-val-alt em { display: block; font-style: normal; font-size: 12px; line-height: 1.45; color: var(--ink-soft); margin-top: 2px; }
+
+/* Profil för den som skriver, ta tillbaka meddelanden (30 nov 2026) */
+.profil-falt { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--surface-2, #F3F3F1); }
+.profil-falt-rubrik { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.profil-falt-etikett { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 8px 0 5px; }
+.profil-falt textarea, #profilKort textarea { resize: vertical; min-height: 72px; font-family: var(--font-body); }
+.profil-falt-hjalp { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 6px; }
+.samtal-profil-lank { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 3px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--ink); }
+.samtal-profil-lank span { font-size: 12px; font-weight: 600; color: var(--green-600); text-decoration: underline; }
+.ta-tillbaka { margin-top: 3px; padding: 2px 4px; border: none; background: none; cursor: pointer; font-family: var(--font-body); font-size: 11.5px; color: var(--ink-muted); text-decoration: underline; }
+.ta-tillbaka:hover { color: var(--green-600); }

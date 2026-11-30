@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30c";
+const IFOUND_VERSION = "2026-11-30d";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -160,6 +160,32 @@ async function laddaKonto() {
 function arAdmin() { return !!KONTO?.ar_admin; }
 
 // Serverns felmeddelanden är på engelska. Översätt de vanliga.
+// Felrutan i inloggnings- och registreringsformuläret (30 nov 2026). Förut
+// kom felen som en kort toast som lätt missades.
+function authFel(id, html) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = html;
+  el.hidden = !html;
+}
+
+function tillInloggning() {
+  const epost = document.getElementById("regEmail")?.value || "";
+  switchTab("login");
+  const f = document.getElementById("loginEmail");
+  if (f && !f.value) f.value = epost;
+  document.getElementById("loginPass")?.focus();
+}
+
+// Från felrutan vid inloggning: byt till registrering med e-posten ifylld.
+function tillRegistrering() {
+  const epost = document.getElementById("loginEmail")?.value || "";
+  switchTab("reg");
+  const f = document.getElementById("regEmail");
+  if (f && !f.value) f.value = epost;
+  document.getElementById("regName")?.focus();
+}
+
 function kontoFel(error) {
   const m = String(error?.message || "");
   if (/invalid login credentials/i.test(m)) return "Fel e-post eller lösenord.";
@@ -4249,6 +4275,7 @@ function openAuthModal(tab = 'login', regText = null) {
         </div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="loginEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="loginPass" class="input" type="password" placeholder="••••••••" autocomplete="current-password" style="width:100%;" /></div>
+        <div id="loginFel" class="auth-fel" role="alert" hidden></div>
         <button id="loginBtn" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">Logga in</button>
         <button id="glomtBtn" type="button" style="align-self:center;background:none;border:none;padding:2px;cursor:pointer;font-family:var(--font-body);font-size:12px;color:var(--green-600);text-decoration:underline;">Glömt lösenordet?</button>
       </div>
@@ -4260,6 +4287,7 @@ function openAuthModal(tab = 'login', regText = null) {
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Namn</label><input id="regName" class="input" placeholder="Ditt namn" style="width:100%;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="regEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="regPass" class="input" type="password" placeholder="Minst 8 tecken" autocomplete="new-password" style="width:100%;" /></div>
+        <div id="regFel" class="auth-fel" role="alert" hidden></div>
         <button id="regBtn" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">Skapa gratis konto</button>
       </div>
     </div>
@@ -4281,19 +4309,35 @@ function openAuthModal(tab = 'login', regText = null) {
     const btn   = document.getElementById("loginBtn");
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
     const pass  = document.getElementById("loginPass").value;
-    if (!email || !pass) { toast("Fyll i e-post och lösenord."); return; }
+    authFel("loginFel", "");
+    if (!email || !pass) { authFel("loginFel", "Fyll i både e-post och lösenord."); return; }
     btn.disabled = true; btn.textContent = "Loggar in…";
     const { error } = await sbKlient().auth.signInWithPassword({ email, password: pass });
     if (error) {
       btn.disabled = false; btn.textContent = "Logga in";
-      toast(kontoFel(error));
+      const m = String(error.message || "");
+      // Supabase säger samma sak om kontot saknas och om lösenordet är fel —
+      // med flit, så att ingen kan pröva vilka e-postadresser som har konto.
+      if (/invalid login credentials/i.test(m)) {
+        authFel("loginFel", `Vi hittade inget konto med den e-posten och det lösenordet.
+          <div class="auth-fel-val">
+            <button type="button" onclick="tillRegistrering()">Har du inget konto? Skapa ett gratis</button>
+          </div>`);
+      } else if (/email not confirmed/i.test(m)) {
+        authFel("loginFel", "Du har inte bekräftat din e-post än. Klicka på länken i mejlet från ifound — titta i skräpposten om du inte hittar det.");
+      } else {
+        authFel("loginFel", escapeHtmlBasic(kontoFel(error)));
+      }
       return;
     }
     localStorage.removeItem(LS_SESSION);   // en kvarglömd mäklardemo får inte ligga kvar
     await laddaKonto();
     closeAuthModal();
     toast(KONTO?.namn ? `Välkommen tillbaka, ${KONTO.namn.split(" ")[0]}!` : "Inloggad!");
-    currentView = arAdmin() ? "admin" : "feed"; render();
+    // Stanna där man var (förut: Utforska, som är pausad).
+    if (arAdmin()) currentView = "admin";
+    else if (UTFORSKA_PA && currentView === "welcome") currentView = "feed";
+    render();
   };
 
   document.getElementById("regBtn").onclick = async () => {
@@ -4301,16 +4345,27 @@ function openAuthModal(tab = 'login', regText = null) {
     const name  = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const pass  = document.getElementById("regPass").value;
-    if (!name) { toast("Skriv ditt namn."); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("E-postadressen ser inte rätt ut."); return; }
-    if (pass.length < 8) { toast("Lösenordet måste vara minst 8 tecken."); return; }
+    authFel("regFel", "");
+    if (!name) { authFel("regFel", "Skriv ditt namn. Förnamnet syns för ägaren om du skriver till hen."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { authFel("regFel", "E-postadressen ser inte rätt ut."); return; }
+    if (pass.length < 8) { authFel("regFel", "Lösenordet måste vara minst 8 tecken."); return; }
     btn.disabled = true; btn.textContent = "Skapar konto…";
     const { data, error } = await sbKlient().auth.signUp({
       email, password: pass, options: { data: { namn: name }, emailRedirectTo: APP_URL },
     });
+    const finnsRedan = `Det finns redan ett konto på den e-posten.
+          <div class="auth-fel-val"><button type="button" onclick="tillInloggning()">Logga in i stället</button></div>`;
     if (error) {
       btn.disabled = false; btn.textContent = "Skapa gratis konto";
-      toast(kontoFel(error));
+      const m = String(error.message || "");
+      authFel("regFel", /already registered|already been registered|already exists/i.test(m) ? finnsRedan : escapeHtmlBasic(kontoFel(error)));
+      return;
+    }
+    // Med e-postbekräftelse påslagen svarar Supabase "ok" även när kontot
+    // redan finns, men utan identiteter.
+    if (!data?.session && Array.isArray(data?.user?.identities) && data.user.identities.length === 0) {
+      btn.disabled = false; btn.textContent = "Skapa gratis konto";
+      authFel("regFel", finnsRedan);
       return;
     }
     if (!data?.session) {

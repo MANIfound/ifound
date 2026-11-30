@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30b";
+const IFOUND_VERSION = "2026-11-30c";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -348,9 +348,7 @@ async function openSamtal(id) {
       </div>
       <textarea id="samtalText" class="input" placeholder="Skriv ett svar…" style="min-height:80px;"></textarea>
       ${x.roll === "intressent" ? `
-      <label style="display:flex;gap:8px;align-items:center;margin-top:9px;font-size:12px;color:var(--ink-soft);cursor:pointer;">
-        <input type="checkbox" id="samtalVisaNamn" style="accent-color:var(--green-600);" /> Visa mitt förnamn för ägaren
-      </label>` : ""}
+      <div style="margin-top:8px;font-size:12px;color:var(--ink-soft);"><i class="ti ti-user" aria-hidden="true"></i> Ägaren ser ditt förnamn${minFornamn() ? `, ${escapeHtmlBasic(minFornamn())}` : ""}.</div>` : ""}
       <button id="samtalSkicka" class="btn-primary" style="width:100%;margin-top:12px;justify-content:center;">Skicka</button>
     </div>`;
   document.body.appendChild(overlay);
@@ -378,15 +376,6 @@ async function openSamtal(id) {
   };
   await ladda();
 
-  const visaNamn = document.getElementById("samtalVisaNamn");
-  if (visaNamn) {
-    visaNamn.checked = false;
-    visaNamn.onchange = async () => {
-      const { error } = await sbKlient().rpc("visa_mitt_namn", { sid: id, visa: visaNamn.checked });
-      if (error) { visaNamn.checked = !visaNamn.checked; toast("Kunde inte ändra just nu."); return; }
-      toast(visaNamn.checked ? "Ägaren ser nu ditt förnamn." : "Ditt namn är dolt igen.");
-    };
-  }
 
   document.getElementById("samtalSkicka").onclick = async () => {
     const ta = document.getElementById("samtalText");
@@ -603,6 +592,11 @@ function visaBild(url) {
 // =========================
 // INFORUTOR (14 nov 2026)
 // =========================
+// Förnamnet som ägaren ser när man skriver (första ordet i kontots namn).
+function minFornamn() {
+  return String(KONTO?.namn || "").trim().split(/\s+/)[0] || "";
+}
+
 // En ruta efter varje handling: vad det betyder, vem som ser det och vad
 // som händer nu. Gilla-rutan visas första gången (och för utloggade några
 // gånger till, med erbjudande om konto). Intresse-rutan visas varje gång,
@@ -672,8 +666,8 @@ function efterIntresse(pid, name, medMeddelande) {
     ikon: "ti-star",
     rubrik: agare ? "Ägaren har fått ditt intresse" : "Ditt intresse är sparat",
     punkter: agare
-      ? ["Ägaren ser att någon på riktigt vill bo i huset. Ditt namn syns inte.", "Om ägaren svarar hittar du svaret på Min sida."]
-      : ["Ägaren finns inte på ifound än. När ägaren går med får hen se att du är intresserad.", "Ditt namn syns inte."],
+      ? ["Ägaren ser att någon på riktigt vill bo i huset.", medMeddelande ? "Ägaren ser ditt förnamn och ditt meddelande — inget annat." : "Ditt namn syns inte.", "Om ägaren svarar hittar du svaret på Min sida."]
+      : ["Ägaren finns inte på ifound än. När ägaren går med får hen se att du är intresserad.", medMeddelande ? "Ägaren ser ditt förnamn och ditt meddelande — inget annat." : "Ditt namn syns inte."],
     ok: "Okej",
   });
 }
@@ -686,7 +680,7 @@ function visaSkillnadGillaIntresse() {
     punkter: [
       "<strong>Gilla</strong> – \"Snyggt hus!\" Ägaren ser att någon gillar det.",
       "<strong>Visa intresse</strong> – \"Jag skulle vilja bo här.\" Du kan skriva till ägaren, och ägaren kan svara dig.",
-      "Inget av dem är bindande. Ditt namn syns inte.",
+      "Inget av dem är bindande. Att gilla och visa intresse är anonymt. Skriver du till ägaren ser hen ditt förnamn.",
     ],
     ok: "Okej",
   });
@@ -990,7 +984,7 @@ function ritaHusSida() {
         <button class="btn-primary hus-stor" id="husSkriv"><i class="ti ti-message" aria-hidden="true"></i> ${jagIntresse ? "Skriv till ägaren igen" : "Skriv till ägaren"}</button>
         <button class="btn-ghost hus-stor ${jagGillar ? "hus-gillad" : ""}" id="husGilla"><i class="ti ${jagGillar ? "ti-heart-filled" : "ti-heart"}" aria-hidden="true"></i> ${jagGillar ? "Gillad" : "Gilla huset"}</button>
       </div>
-      <div class="hus-trygg"><i class="ti ti-shield-check" aria-hidden="true"></i> Ägaren ser inte vem du är förrän du vill. Betala aldrig handpenning eller deposition innan du träffat ägaren och sett kontraktet.</div>
+      <div class="hus-trygg"><i class="ti ti-shield-check" aria-hidden="true"></i> Ägaren ser bara ditt förnamn, och bara om du skriver. Betala aldrig handpenning eller deposition innan du träffat ägaren och sett kontraktet.</div>
       <div class="hus-lankar">
         ${bo ? `<button id="husAnmalInnehall">Anmäl innehållet</button>` : ""}
         <button id="husMittHus">Det här är mitt hus — anmäl</button>
@@ -2401,7 +2395,12 @@ function openInterestModal(feature, pid, name, opts = {}) {
       <div style="margin-bottom:16px;">
         <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Meddelande till ägaren <span style="font-weight:400;text-transform:none;letter-spacing:0;">(valfritt)</span></label>
         <textarea id="interestMessage" style="width:100%;border:0.5px solid rgba(17,24,39,.12);border-radius:9px;padding:11px 13px;font-size:13px;font-family:var(--font-body);color:var(--ink);outline:none;min-height:100px;resize:vertical;line-height:1.6;background:#fff;" placeholder="Ex: Jag är intresserad av att köpa denna fastighet om ni någonsin funderar på att sälja. Hör gärna av er!">${escapeHtmlBasic(opts.meddelande || "")}</textarea>
-        <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;line-height:1.5;">Ägaren ser inte vem du är förrän du väljer att visa ditt namn. Telefonnummer och e-post kan skickas när ägaren har svarat. Under testperioden kan ifound läsa meddelanden för att stoppa bedrägerier.</div>
+        ${minFornamn() || !loadSession()?.email ? "" : `
+        <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:12px 0 6px;">Ditt förnamn <span style="font-weight:400;text-transform:none;letter-spacing:0;">(syns för ägaren om du skriver)</span></label>
+        <input id="interestFornamn" class="input" maxlength="40" autocomplete="given-name" placeholder="Förnamn" />`}
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:6px;line-height:1.5;">${minFornamn()
+          ? `Skriver du ett meddelande ser ägaren ditt förnamn, <strong style="color:var(--ink);">${escapeHtmlBasic(minFornamn())}</strong> — inget annat.`
+          : `Skriver du ett meddelande ser ägaren ditt förnamn — inget annat.`} Telefon och e-post delar du själv när ägaren har svarat. Under testperioden kan ifound läsa meddelanden för att stoppa bedrägerier.</div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;">
@@ -2487,8 +2486,17 @@ function handleMyPhotoPick(pid, name, input) {
 }
 
 async function saveInterest(pid, name, message) {
-  try { const f = window._interestVidSkick; window._interestVidSkick = null; f?.(message); } catch {}
+  const vidSkick = window._interestVidSkick;
   const btn = document.getElementById("sendInterestBtn");
+  // Meddelanden skickas med förnamnet (beslut 30 nov 2026).
+  if (message && !minFornamn()) {
+    const nytt = (document.getElementById("interestFornamn")?.value || "").trim();
+    if (!nytt) { toast("Skriv ditt förnamn — ägaren ser det när du skriver."); document.getElementById("interestFornamn")?.focus(); return; }
+    if (btn) btn.disabled = true;
+    const { error } = await sbKlient().from("profil").update({ namn: nytt }).eq("id", KONTO.id);
+    if (error) { if (btn) btn.disabled = false; toast("Kunde inte spara ditt namn just nu."); return; }
+    KONTO.namn = nytt;
+  }
   if (btn) btn.disabled = true;
   const s = loadState();
   s.parcelNames = s.parcelNames || {};
@@ -2513,6 +2521,7 @@ async function saveInterest(pid, name, message) {
     return;
   }
 
+  try { vidSkick?.(message); } catch {}
   closeInterestModal();
   redrawLayer();
 
@@ -4851,7 +4860,7 @@ function renderWelcome() {
               </div>
               <ol class="how-steps">
                 <li><span class="how-num">1</span><div><strong>Hitta huset på kartan</strong><span>Klicka på vilken tomt som helst — alla fastigheter finns med, inte bara de till salu.</span></div></li>
-                <li><span class="how-num">2</span><div><strong>Visa ditt intresse anonymt</strong><span>Skriv några rader om varför just det här huset. Ditt namn syns inte förrän du vill.</span></div></li>
+                <li><span class="how-num">2</span><div><strong>Visa ditt intresse</strong><span>Gilla eller visa intresse anonymt — eller skriv några rader till ägaren under ditt förnamn.</span></div></li>
                 <li><span class="how-num">3</span><div><strong>Ägaren ser ditt intresse</strong><span>Finns ägaren på ifound ser hen ditt intresse direkt. Annars ligger det kvar tills ägaren går med.</span></div></li>
               </ol>
             </div>
@@ -4973,7 +4982,7 @@ function renderWelcome() {
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;">
           ${[
             {num:"01", title:"Hitta huset", desc:"Sök adress, scrolla flödet eller öppna kartan och zooma in till det hus du fastnade för."},
-            {num:"02", title:"Visa ditt intresse", desc:"Gilla huset utan konto, eller skapa ett gratis konto och skriv till ägaren — även om fastigheten inte är till salu. Ditt namn syns inte förrän du vill."},
+            {num:"02", title:"Visa ditt intresse", desc:"Gilla huset utan konto, eller skapa ett gratis konto och skriv till ägaren — även om fastigheten inte är till salu. Skriver du syns ditt förnamn, inget annat."},
             {num:"03", title:"Ägaren bestämmer", desc:"Fastighetsägaren ser ditt intresse och väljer om de vill svara, visa upp sin bostad eller sätta ett pris."},
           ].map(s=>`
             <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;">

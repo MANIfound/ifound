@@ -2101,3 +2101,8 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .samtal-profil-lank span { font-size: 12px; font-weight: 600; color: var(--green-600); text-decoration: underline; }
 .ta-tillbaka { margin-top: 3px; padding: 2px 4px; border: none; background: none; cursor: pointer; font-family: var(--font-body); font-size: 11.5px; color: var(--ink-muted); text-decoration: underline; }
 .ta-tillbaka:hover { color: var(--green-600); }
+
+/* Användarnamn (30 nov 2026) */
+.anv-falt { display: flex; align-items: center; position: relative; }
+.anv-falt .anv-at { position: absolute; left: 13px; font-weight: 700; color: var(--ink-muted); pointer-events: none; }
+.anv-falt input { padding-left: 30px !important; width: 100%; }

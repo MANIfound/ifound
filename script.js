@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30h";
+const IFOUND_VERSION = "2026-11-30i";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -137,7 +137,8 @@ async function laddaKonto() {
     if (!user) { KONTO = null; return null; }
     let profil = null;
     try {
-      let r = await sbKlient().from("profil").select("namn, ar_admin, roll, presentation").eq("id", user.id).maybeSingle();
+      let r = await sbKlient().from("profil").select("namn, ar_admin, roll, presentation, anvandarnamn").eq("id", user.id).maybeSingle();
+      if (r.error) r = await sbKlient().from("profil").select("namn, ar_admin, roll, presentation").eq("id", user.id).maybeSingle();
       if (r.error) r = await sbKlient().from("profil").select("namn, ar_admin, roll").eq("id", user.id).maybeSingle();
       profil = r.data || null;
     } catch {}
@@ -146,6 +147,7 @@ async function laddaKonto() {
       email: user.email,
       namn: profil?.namn || user.user_metadata?.namn || "",
       presentation: profil?.presentation || "",
+      anvandarnamn: profil?.anvandarnamn || "",
       ar_admin: !!profil?.ar_admin,
     };
     if (KONTO.id !== fore) await flyttaTillKonto();   // ny inloggning, inte en uppdatering
@@ -185,7 +187,7 @@ function tillRegistrering() {
   switchTab("reg");
   const f = document.getElementById("regEmail");
   if (f && !f.value) f.value = epost;
-  document.getElementById("regName")?.focus();
+  document.getElementById("regAnvandarnamn")?.focus();
 }
 
 function kontoFel(error) {
@@ -378,7 +380,7 @@ async function openSamtal(id) {
       </div>
       <textarea id="samtalText" class="input" placeholder="Skriv ett svar…" style="min-height:80px;"></textarea>
       ${x.roll === "intressent" ? `
-      <div style="margin-top:8px;font-size:12px;color:var(--ink-soft);"><i class="ti ti-user" aria-hidden="true"></i> Ägaren ser din profil${minFornamn() ? ` (${escapeHtmlBasic(minFornamn())})` : ""}. Ett meddelande kan tas tillbaka tills ägaren har läst det.</div>` : ""}
+      <div style="margin-top:8px;font-size:12px;color:var(--ink-soft);"><i class="ti ti-user" aria-hidden="true"></i> Du skriver som ${harAnvandarnamn() ? "@" + escapeHtmlBasic(mittAnvandarnamn()) : "ditt användarnamn"}. Ett meddelande kan tas tillbaka tills ägaren har läst det.</div>` : ""}
       <button id="samtalSkicka" class="btn-primary" style="width:100%;margin-top:12px;justify-content:center;">Skicka</button>
     </div>`;
   document.body.appendChild(overlay);
@@ -636,20 +638,23 @@ function visaBild(url) {
 // =========================
 // INFORUTOR (14 nov 2026)
 // =========================
-// Kort på Min sida: profilen som ägare ser när man skriver.
+// Kort på Min sida: det ägare ser när man skriver.
 function profilKortHtml(redigera = false) {
   if (!KONTO) return "";
-  const klar = profilKomplett();
+  const klar = harAnvandarnamn();
   const inner = redigera || !klar
-    ? `${klar ? "" : `<div class="profil-falt-hjalp" style="margin:0 0 8px;">Fyll i den här innan du skriver till en ägare. Det är det första ägaren ser.</div>`}
-       ${profilFaltHtml("dash", false)}
+    ? `${klar ? "" : `<div class="profil-falt-hjalp" style="margin:0 0 8px;">Välj ett användarnamn innan du skriver till en ägare. Det är det ägaren ser.</div>`}
+       <label class="profil-falt-etikett" for="dashAnvandarnamn">Användarnamn</label>
+       ${anvandarnamnFaltHtml("dash", mittAnvandarnamn())}
+       <label class="profil-falt-etikett" for="dashPresentation">Om mig <span style="text-transform:none;letter-spacing:0;font-weight:400;">(frivilligt)</span></label>
+       <textarea id="dashPresentation" class="input" maxlength="400" rows="3" placeholder="Ex: Vi är en familj med två barn som letar hus i Pålsjö.">${escapeHtmlBasic(KONTO?.presentation || "")}</textarea>
        <div style="display:flex;gap:8px;margin-top:10px;">
          <button class="save-btn" style="flex:1;" onclick="sparaProfilDash()">Spara</button>
          ${klar ? `<button class="panel-btn" style="flex:none;" onclick="document.getElementById('profilKort').outerHTML = profilKortHtml()">Avbryt</button>` : ""}
        </div>`
-    : `<div style="font-size:15px;font-weight:700;color:var(--ink);">${escapeHtmlBasic(minFornamn())}</div>
-       <div style="font-size:13px;color:var(--ink-soft);line-height:1.55;margin-top:4px;">”${escapeHtmlBasic(KONTO.presentation)}”</div>
-       <div class="profil-falt-hjalp">Syns bara för ägare du skriver till.</div>
+    : `<div style="font-size:15px;font-weight:700;color:var(--ink);">@${escapeHtmlBasic(mittAnvandarnamn())}</div>
+       ${KONTO.presentation ? `<div style="font-size:13px;color:var(--ink-soft);line-height:1.55;margin-top:4px;">”${escapeHtmlBasic(KONTO.presentation)}”</div>` : ""}
+       <div class="profil-falt-hjalp">Det här ser ägare du skriver till.</div>
        <button class="panel-btn" style="margin-top:10px;" onclick="document.getElementById('profilKort').outerHTML = profilKortHtml(true)"><i class="ti ti-pencil"></i> Ändra</button>`;
   return `
     <div class="card" id="profilKort" style="margin-bottom:12px;">
@@ -659,11 +664,16 @@ function profilKortHtml(redigera = false) {
 }
 
 async function sparaProfilDash() {
-  if (await sparaProfilFalt("dash")) {
-    toast("Profilen är sparad.");
-    const el = document.getElementById("profilKort");
-    if (el) el.outerHTML = profilKortHtml();
+  if (!(await sparaAnvandarnamnFalt("dash"))) return;
+  const pres = (document.getElementById("dashPresentation")?.value || "").trim();
+  if (pres !== String(KONTO?.presentation || "").trim()) {
+    const { data, error } = await sbKlient().rpc("spara_presentation", { text_in: pres });
+    if (error) { toast(/[åäöÅÄÖ]/.test(error.message || "") ? error.message : "Kunde inte spara texten just nu."); return; }
+    KONTO.presentation = typeof data === "string" ? data : pres;
   }
+  toast("Profilen är sparad.");
+  const el = document.getElementById("profilKort");
+  if (el) el.outerHTML = profilKortHtml();
 }
 
 // Ägaren öppnar profilen för den som skrivit.
@@ -674,55 +684,49 @@ async function visaIntressentProfil(sid) {
   const sedan = p.medlem_sedan ? new Date(p.medlem_sedan).toLocaleDateString("sv-SE", { month: "long", year: "numeric" }) : "";
   visaInforuta({
     ikon: "ti-user",
-    rubrik: escapeHtmlBasic(p.fornamn || "Intressent"),
+    rubrik: "@" + escapeHtmlBasic(p.anvandarnamn || p.fornamn || "intressent"),
     punkter: [
-      p.presentation ? `”${escapeHtmlBasic(p.presentation)}”` : "Har inte skrivit något om sig själv.",
+      p.presentation ? `”${escapeHtmlBasic(p.presentation)}”` : "Har inte skrivit något om sig själv än.",
       sedan ? `Medlem på ifound sedan ${sedan}.` : "",
-      "ifound visar aldrig efternamn, e-post eller telefon. Vill ni byta kontaktuppgifter gör ni det i samtalet när båda har skrivit.",
+      "ifound visar aldrig namn, e-post eller telefon. Vill ni byta kontaktuppgifter gör ni det i samtalet när båda har skrivit.",
     ].filter(Boolean),
     ok: "Stäng",
   });
 }
 
-// Profilen ägaren ser när man skriver: förnamn + några rader (30 nov 2026).
-function profilKomplett() {
-  return !!minFornamn() && String(KONTO?.presentation || "").trim().length >= 20;
-}
+// Användarnamn (30 nov 2026): meddelanden skickas från @namn, som väljs när
+// kontot skapas. "Om mig" är frivilligt.
+const ANVANDARNAMN_RE = /^[A-Za-z0-9_ÅÄÖåäöÉé]{3,20}$/;
+function mittAnvandarnamn() { return String(KONTO?.anvandarnamn || "").trim(); }
+function harAnvandarnamn() { return !!mittAnvandarnamn(); }
+function rensaAnvandarnamn(v) { return String(v || "").trim().replace(/^@+/, ""); }
+// Kvar för äldre anrop: profilen räknas som klar när användarnamnet finns.
+function profilKomplett() { return harAnvandarnamn(); }
 
-// Fält för profilen, i intresserutan och på Min sida. Id-prefix skiljer dem åt.
-function profilFaltHtml(prefix, visaRubrik = true) {
+// Fältet för användarnamn. Prefix skiljer intresserutan, Min sida och registreringen åt.
+function anvandarnamnFaltHtml(prefix, varde = "") {
   return `
-    ${visaRubrik ? `<div class="profil-falt-rubrik">Din profil — det ägaren ser när du skriver</div>` : ""}
-    <label class="profil-falt-etikett" for="${prefix}Fornamn">Förnamn</label>
-    <input id="${prefix}Fornamn" class="input" maxlength="40" autocomplete="given-name" placeholder="Förnamn" value="${escapeHtmlBasic(minFornamn())}" />
-    <label class="profil-falt-etikett" for="${prefix}Presentation">Om dig</label>
-    <textarea id="${prefix}Presentation" class="input" maxlength="400" rows="3" placeholder="Ex: Vi är en familj med två barn som har letat hus i Pålsjö i två år. Vi älskar äldre hus med trädgård.">${escapeHtmlBasic(KONTO?.presentation || "")}</textarea>
-    <div class="profil-falt-hjalp">Syns bara för ägare du skriver till. Inget efternamn, ingen telefon eller e-post.</div>`;
+    <div class="anv-falt">
+      <span class="anv-at">@</span>
+      <input id="${prefix}Anvandarnamn" class="input" maxlength="21" autocomplete="username" autocapitalize="none" spellcheck="false"
+             placeholder="t.ex. husjagaren_hbg" value="${escapeHtmlBasic(varde)}" oninput="this.value = this.value.replace(/^@+/, '').replace(/\s/g, '_')" />
+    </div>
+    <div class="profil-falt-hjalp">3–20 tecken: bokstäver, siffror och understreck. Syns för ägare du skriver till.</div>`;
 }
 
-// Spara förnamn och presentation från fälten. Returnerar true när allt gick.
-async function sparaProfilFalt(prefix) {
-  const fornamn = (document.getElementById(prefix + "Fornamn")?.value || "").trim();
-  const pres = (document.getElementById(prefix + "Presentation")?.value || "").trim();
-  if (!fornamn) { toast("Skriv ditt förnamn."); document.getElementById(prefix + "Fornamn")?.focus(); return false; }
-  if (pres.length < 20) { toast("Skriv några rader om dig själv — det är det ägaren ser."); document.getElementById(prefix + "Presentation")?.focus(); return false; }
-  if (fornamn !== minFornamn()) {
-    // Behåll efternamnet om det finns ett — det visas ändå aldrig.
-    const rest = String(KONTO?.namn || "").trim().split(/\s+/).slice(1).join(" ");
-    const nytt = rest ? `${fornamn} ${rest}` : fornamn;
-    const { error } = await sbKlient().from("profil").update({ namn: nytt }).eq("id", KONTO.id);
-    if (error) { toast("Kunde inte spara ditt namn just nu."); return false; }
-    KONTO.namn = nytt;
-  }
-  if (pres !== String(KONTO?.presentation || "").trim()) {
-    const { data, error } = await sbKlient().rpc("spara_presentation", { text_in: pres });
-    if (error) { toast(/[åäöÅÄÖ]/.test(error.message || "") ? error.message : "Kunde inte spara presentationen just nu."); return false; }
-    KONTO.presentation = typeof data === "string" ? data : pres;
-  }
+// Spara användarnamnet från ett fält. Returnerar true när det gick.
+async function sparaAnvandarnamnFalt(prefix) {
+  const falt = document.getElementById(prefix + "Anvandarnamn");
+  const nytt = rensaAnvandarnamn(falt?.value);
+  if (!ANVANDARNAMN_RE.test(nytt)) { toast("Användarnamnet ska vara 3–20 tecken: bokstäver, siffror och understreck."); falt?.focus(); return false; }
+  if (nytt === mittAnvandarnamn()) return true;
+  const { data, error } = await sbKlient().rpc("valj_anvandarnamn", { n: nytt });
+  if (error) { toast(/[åäöÅÄÖ]/.test(error.message || "") ? error.message : "Kunde inte spara användarnamnet just nu."); falt?.focus(); return false; }
+  KONTO.anvandarnamn = typeof data === "string" ? data : nytt;
   return true;
 }
 
-// Förnamnet som ägaren ser när man skriver (första ordet i kontots namn).
+// Förnamnet (första ordet i kontots namn) — bara för hälsningar.
 function minFornamn() {
   return String(KONTO?.namn || "").trim().split(/\s+/)[0] || "";
 }
@@ -796,8 +800,8 @@ function efterIntresse(pid, name, medMeddelande) {
     ikon: "ti-star",
     rubrik: agare ? "Ägaren har fått ditt intresse" : "Ditt intresse är sparat",
     punkter: agare
-      ? ["Ägaren ser att någon på riktigt vill bo i huset.", medMeddelande ? "Ägaren ser ditt förnamn och ditt meddelande — inget annat." : "Ditt namn syns inte.", "Om ägaren svarar hittar du svaret på Min sida."]
-      : ["Ägaren finns inte på ifound än. När ägaren går med får hen se att du är intresserad.", medMeddelande ? "Ägaren ser ditt förnamn och ditt meddelande — inget annat." : "Ditt namn syns inte."],
+      ? ["Ägaren ser att någon på riktigt vill bo i huset.", medMeddelande ? "Ägaren ser ditt användarnamn och ditt meddelande — inte ditt namn eller din e-post." : "Ditt namn syns inte.", "Om ägaren svarar hittar du svaret på Min sida."]
+      : ["Ägaren finns inte på ifound än. När ägaren går med får hen se att du är intresserad.", medMeddelande ? "Ägaren ser ditt användarnamn och ditt meddelande — inte ditt namn eller din e-post." : "Ditt namn syns inte."],
     ok: "Okej",
   });
 }
@@ -810,7 +814,7 @@ function visaSkillnadGillaIntresse() {
     punkter: [
       "<strong>Gilla</strong> – \"Snyggt hus!\" Ägaren ser att någon gillar det.",
       "<strong>Visa intresse</strong> – \"Jag skulle vilja bo här.\" Du kan skriva till ägaren, och ägaren kan svara dig.",
-      "Inget av dem är bindande. Att gilla och visa intresse är anonymt. Skriver du till ägaren ser hen ditt förnamn.",
+      "Inget av dem är bindande. Att gilla och visa intresse är anonymt. Skriver du till ägaren ser hen ditt användarnamn.",
     ],
     ok: "Okej",
   });
@@ -1114,7 +1118,7 @@ function ritaHusSida() {
         <button class="btn-primary hus-stor" id="husSkriv"><i class="ti ti-message" aria-hidden="true"></i> ${jagIntresse ? "Skriv till ägaren igen" : "Skriv till ägaren"}</button>
         <button class="btn-ghost hus-stor ${jagGillar ? "hus-gillad" : ""}" id="husGilla"><i class="ti ${jagGillar ? "ti-heart-filled" : "ti-heart"}" aria-hidden="true"></i> ${jagGillar ? "Gillad" : "Gilla huset"}</button>
       </div>
-      <div class="hus-trygg"><i class="ti ti-shield-check" aria-hidden="true"></i> Ägaren ser bara ditt förnamn, och bara om du skriver. Betala aldrig handpenning eller deposition innan du träffat ägaren och sett kontraktet.</div>
+      <div class="hus-trygg"><i class="ti ti-shield-check" aria-hidden="true"></i> Ägaren ser bara ditt användarnamn, och bara om du skriver. Betala aldrig handpenning eller deposition innan du träffat ägaren och sett kontraktet.</div>
       <div class="hus-lankar">
         ${bo ? `<button id="husAnmalInnehall">Anmäl innehållet</button>` : ""}
         <button id="husMittHus">Det här är mitt hus — anmäl</button>
@@ -2525,10 +2529,12 @@ function openInterestModal(feature, pid, name, opts = {}) {
       <div style="margin-bottom:16px;">
         <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Meddelande till ägaren <span style="font-weight:400;text-transform:none;letter-spacing:0;">(valfritt)</span></label>
         <textarea id="interestMessage" style="width:100%;border:0.5px solid rgba(17,24,39,.12);border-radius:9px;padding:11px 13px;font-size:13px;font-family:var(--font-body);color:var(--ink);outline:none;min-height:100px;resize:vertical;line-height:1.6;background:#fff;" placeholder="Ex: Jag är intresserad av att köpa denna fastighet om ni någonsin funderar på att sälja. Hör gärna av er!">${escapeHtmlBasic(opts.meddelande || "")}</textarea>
-        ${profilKomplett() || !loadSession()?.email ? "" : `<div class="profil-falt" id="interestProfil">${profilFaltHtml("interest")}</div>`}
-        <div style="font-size:11px;color:var(--ink-muted);margin-top:6px;line-height:1.5;">${profilKomplett()
-          ? `Skriver du ett meddelande ser ägaren din profil: <strong style="color:var(--ink);">${escapeHtmlBasic(minFornamn())}</strong> och dina rader om dig själv — inget annat.`
-          : `Skriver du ett meddelande ser ägaren ditt förnamn och dina rader om dig själv — inget annat.`} Telefon och e-post delar du själv när ägaren har svarat. Ett meddelande kan tas tillbaka tills ägaren har läst det. Under testperioden kan ifound läsa meddelanden för att stoppa bedrägerier.</div>
+        ${harAnvandarnamn() || !loadSession()?.email ? "" : `<div class="profil-falt" id="interestProfil">
+          <div class="profil-falt-rubrik">Välj ett användarnamn — det är det ägaren ser när du skriver</div>
+          ${anvandarnamnFaltHtml("interest")}</div>`}
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:6px;line-height:1.5;">${harAnvandarnamn()
+          ? `Skriver du ett meddelande skickas det från <strong style="color:var(--ink);">@${escapeHtmlBasic(mittAnvandarnamn())}</strong>. Ägaren kan se din profil — inte ditt namn eller din e-post.`
+          : `Skriver du ett meddelande skickas det från ditt användarnamn. Ägaren kan se din profil — inte ditt namn eller din e-post.`} Telefon och e-post delar du själv när ägaren har svarat. Ett meddelande kan tas tillbaka tills ägaren har läst det. Under testperioden kan ifound läsa meddelanden för att stoppa bedrägerier.</div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;">
@@ -2616,11 +2622,11 @@ function handleMyPhotoPick(pid, name, input) {
 async function saveInterest(pid, name, message) {
   const vidSkick = window._interestVidSkick;
   const btn = document.getElementById("sendInterestBtn");
-  // Meddelanden skickas med en profil: förnamn + några rader (beslut 30 nov 2026).
-  if (message && !profilKomplett()) {
-    if (!document.getElementById("interestFornamn")) { toast("Fyll i din profil först."); return; }
+  // Meddelanden skickas från användarnamnet (beslut 30 nov 2026).
+  if (message && !harAnvandarnamn()) {
+    if (!document.getElementById("interestAnvandarnamn")) { toast("Välj ett användarnamn på Min sida först."); return; }
     if (btn) btn.disabled = true;
-    const ok = await sparaProfilFalt("interest");
+    const ok = await sparaAnvandarnamnFalt("interest");
     if (!ok) { if (btn) btn.disabled = false; return; }
   }
   if (btn) btn.disabled = true;
@@ -4384,7 +4390,7 @@ function openAuthModal(tab = 'login', regText = null) {
         <div style="background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:#7F1D1D;line-height:1.5;">
           ${regText || "Gratis konto — spara dina favoriter och visa intresse för fastigheter."}
         </div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Namn</label><input id="regName" class="input" placeholder="Ditt namn" style="width:100%;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;" for="regAnvandarnamn">Användarnamn</label>${anvandarnamnFaltHtml("reg")}</div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="regEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
         <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="regPass" class="input" type="password" placeholder="Minst 8 tecken" autocomplete="new-password" style="width:100%;" /></div>
         <div id="regFel" class="auth-fel" role="alert" hidden></div>
@@ -4443,16 +4449,20 @@ function openAuthModal(tab = 'login', regText = null) {
 
   document.getElementById("regBtn").onclick = async () => {
     const btn   = document.getElementById("regBtn");
-    const name  = document.getElementById("regName").value.trim();
+    const name  = rensaAnvandarnamn(document.getElementById("regAnvandarnamn").value);
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const pass  = document.getElementById("regPass").value;
     authFel("regFel", "");
-    if (!name) { authFel("regFel", "Skriv ditt namn. Förnamnet syns för ägaren om du skriver till hen."); return; }
+    if (!ANVANDARNAMN_RE.test(name)) { authFel("regFel", "Välj ett användarnamn: 3–20 tecken, bokstäver, siffror och understreck."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { authFel("regFel", "E-postadressen ser inte rätt ut."); return; }
     if (pass.length < 8) { authFel("regFel", "Lösenordet måste vara minst 8 tecken."); return; }
     btn.disabled = true; btn.textContent = "Skapar konto…";
+    try {
+      const { data: ledig } = await sbKlient().rpc("anvandarnamn_ledigt", { n: name });
+      if (ledig === "upptaget") { btn.disabled = false; btn.textContent = "Skapa gratis konto"; authFel("regFel", `Användarnamnet @${escapeHtmlBasic(name)} är redan taget. Välj ett annat.`); return; }
+    } catch {}
     const { data, error } = await sbKlient().auth.signUp({
-      email, password: pass, options: { data: { namn: name }, emailRedirectTo: APP_URL },
+      email, password: pass, options: { data: { namn: name, anvandarnamn: name }, emailRedirectTo: APP_URL },
     });
     const finnsRedan = `Det finns redan ett konto på den e-posten.
           <div class="auth-fel-val"><button type="button" onclick="tillInloggning()">Logga in i stället</button></div>`;
@@ -5016,7 +5026,7 @@ function renderWelcome() {
               </div>
               <ol class="how-steps">
                 <li><span class="how-num">1</span><div><strong>Hitta huset på kartan</strong><span>Klicka på vilken tomt som helst — alla fastigheter finns med, inte bara de till salu.</span></div></li>
-                <li><span class="how-num">2</span><div><strong>Visa ditt intresse</strong><span>Gilla eller visa intresse anonymt — eller skriv några rader till ägaren under ditt förnamn.</span></div></li>
+                <li><span class="how-num">2</span><div><strong>Visa ditt intresse</strong><span>Gilla eller visa intresse anonymt — eller skriv några rader till ägaren från ditt användarnamn.</span></div></li>
                 <li><span class="how-num">3</span><div><strong>Ägaren ser ditt intresse</strong><span>Finns ägaren på ifound ser hen ditt intresse direkt. Annars ligger det kvar tills ägaren går med.</span></div></li>
               </ol>
             </div>
@@ -5138,7 +5148,7 @@ function renderWelcome() {
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;">
           ${[
             {num:"01", title:"Hitta huset", desc:"Sök adress, scrolla flödet eller öppna kartan och zooma in till det hus du fastnade för."},
-            {num:"02", title:"Visa ditt intresse", desc:"Gilla huset utan konto, eller skapa ett gratis konto och skriv till ägaren — även om fastigheten inte är till salu. Skriver du syns ditt förnamn, inget annat."},
+            {num:"02", title:"Visa ditt intresse", desc:"Gilla huset utan konto, eller skapa ett gratis konto och skriv till ägaren — även om fastigheten inte är till salu. Skriver du syns ditt användarnamn, inget annat."},
             {num:"03", title:"Ägaren bestämmer", desc:"Fastighetsägaren ser ditt intresse och väljer om de vill svara, visa upp sin bostad eller sätta ett pris."},
           ].map(s=>`
             <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;">

@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30j";
+const IFOUND_VERSION = "2026-11-30k";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -303,17 +303,24 @@ async function hamtaMittAgarskap() {
 }
 
 // Dokumenttyper som godtas som bevis för ägande.
+// Köpekontrakt togs bort som val 30 nov 2026 — för mycket känsligt (pris,
+// underskrifter, bankuppgifter). Namnet finns kvar för äldre uppladdningar.
 const BEVIS_TYPER = {
-  lagfart:          "Lagfartsbevis",
+  lagfart:          "Lagfartsbevis (rekommenderas)",
   fastighetsutdrag: "Fastighetsutdrag (Lantmäteriet)",
   skatteverket:     "Beslut om fastighetsavgift/taxering (Skatteverket)",
-  kopekontrakt:     "Köpekontrakt eller köpebrev",
   annat:            "Annat",
 };
+const BEVIS_NAMN = { ...BEVIS_TYPER, lagfart: "Lagfartsbevis", kopekontrakt: "Köpekontrakt eller köpebrev" };
 const BEVIS_MAX_BYTE = 10 * 1024 * 1024;
 
 function bevisValjareHtml(idPrefix) {
   return `
+    <div class="bevis-info">
+      <div><strong>Varför behöver vi det?</strong> Så att ingen annan kan låtsas äga ditt hus och läsa det som skrivs till dig. Först när vi vet att du är ägaren visar vi meddelanden, och då syns ditt önskepris och "till salu" för andra.</div>
+      <div><strong>Är det säkert?</strong> Lagfartsbeviset är en offentlig uppgift som vem som helst kan beställa från <a href="https://www.lantmateriet.se" target="_blank" rel="noopener">Lantmäteriet</a>. Det kan inte användas för att sälja eller belåna ditt hus. Stryk gärna över personnumret. Bara ifound ser dokumentet, och vi raderar det när vi har kontrollerat det.</div>
+      <div class="bevis-snart"><i class="ti ti-shield-check" aria-hidden="true"></i> Snart kan du i stället bekräfta dig med BankID.</div>
+    </div>
     <select id="${idPrefix}Typ" class="input" style="width:100%;margin-bottom:8px;">
       ${Object.entries(BEVIS_TYPER).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}
     </select>
@@ -6231,7 +6238,7 @@ function renderDashboard() {
                 ? `<div style="display:flex;gap:10px;align-items:flex-start;">
                      <i class="ti ti-clock" style="font-size:20px;color:var(--honey);flex-shrink:0;"></i>
                      <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;">
-                       <strong style="color:var(--ink);">${escapeHtmlBasic(BEVIS_TYPER[m.bevis_typ] || "Dokument")} uppladdat.</strong>
+                       <strong style="color:var(--ink);">${escapeHtmlBasic(BEVIS_NAMN[m.bevis_typ] || "Dokument")} uppladdat.</strong>
                        Vi kontrollerar det mot fastighetsregistret och raderar det sedan.
                      </div>
                    </div>
@@ -8708,7 +8715,7 @@ function openClaimModal(fastighet) {
 
       <div style="background:var(--surface-2);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
         <div style="font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">Bevis för ägandet <span style="font-weight:400;color:var(--ink-muted);">— valfritt nu, kan laddas upp senare</span></div>
-        <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.5;margin-bottom:10px;">Krävs för att önskepris och "till salu" ska synas för andra. Dokumentet raderas när vi har kontrollerat det.</div>
+        
         ${bevisValjareHtml("claimBevis")}
       </div>
 
@@ -9102,7 +9109,7 @@ async function adminKontrollera(id) {
   const a = (ADMIN_AGARSKAP || []).find(x => x.id === id);
   if (!a) return;
   const forslag = a.bevis_typ
-    ? `${BEVIS_TYPER[a.bevis_typ] || "Dokument"} — namnet stämmer med lagfaren ägare`
+    ? `${BEVIS_NAMN[a.bevis_typ] || "Dokument"} — namnet stämmer med lagfaren ägare`
     : "Kontrollerat mot lagfaren ägare i fastighetsregistret";
   const anteckning = prompt(`Hur kontrollerade du ägandet av ${a.beteckning}?\n\nSparas som spår. Dokumentet raderas efteråt.`, forslag);
   if (anteckning === null) return;
@@ -9295,7 +9302,7 @@ function renderAdmin() {
                 ${a.niva >= 1
                   ? `<i class="ti ti-shield-check"></i> Dokument kontrollerat ${a.kontrollerad ? new Date(a.kontrollerad).toLocaleDateString("sv-SE") : ""}: ${escapeHtmlBasic(a.kontroll || "")}`
                   : a.bevis_sokvag
-                  ? `<i class="ti ti-file-text"></i> ${escapeHtmlBasic(BEVIS_TYPER[a.bevis_typ] || "Dokument")} uppladdat`
+                  ? `<i class="ti ti-file-text"></i> ${escapeHtmlBasic(BEVIS_NAMN[a.bevis_typ] || "Dokument")} uppladdat`
                   : `<i class="ti ti-file-off"></i> Inget dokument uppladdat`}
                 ${a.oppna_anmalningar > 0 ? ` · <strong style="color:var(--clay);">${a.oppna_anmalningar} öppen anmälan</strong>` : ""}
               </div>

@@ -2112,3 +2112,10 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .granskas-kort > i { font-size: 22px; color: #B7791F; flex-shrink: 0; margin-top: 1px; }
 .granskas-kort strong { display: block; font-size: 14px; }
 .granskas-kort span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); margin-top: 3px; }
+
+/* Bevis för ägande: varför och hur säkert (30 nov 2026) */
+.bevis-info { display: grid; gap: 7px; margin: 0 0 10px; padding: 11px 12px; border-radius: 10px; background: #fff; border: 1px solid rgba(17,24,39,.08); font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.bevis-info strong { color: var(--ink); }
+.bevis-info a { color: var(--green-600); font-weight: 600; }
+.bevis-snart { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.bevis-snart i { color: var(--green-600); font-size: 16px; }

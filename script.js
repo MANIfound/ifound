@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30e";
+const IFOUND_VERSION = "2026-11-30f";
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -6138,17 +6138,23 @@ function renderDashboard() {
                 <span class="wish-suffix">kr</span>
               </div>
 
-              <label class="wish-toggle">
-                <input type="checkbox" id="wishPriceVisible" ${visible ? "checked" : ""} />
-                <span>
-                  <strong>Visa priset för intressenter</strong>
-                  <em>${!visible
-                    ? "Priset är privat. Du ser det själv, men ingen annan."
-                    : (MITT_AGARSKAP?.niva || 0) >= 1
-                    ? "Den som visar intresse ser summan direkt."
-                    : "Syns för andra när ditt dokument är kontrollerat."}</em>
-                </span>
-              </label>
+              <div class="wish-val" role="radiogroup" aria-label="Vem ser priset?">
+                <div class="wish-val-rubrik">Vem ser priset?</div>
+                <label class="wish-val-alt">
+                  <input type="radio" name="wishVis" value="privat" ${visible ? "" : "checked"} />
+                  <span>
+                    <strong><i class="ti ti-lock" aria-hidden="true"></i> Bara jag</strong>
+                    <em>Ingen annan ser priset. Det är din egen gräns att gå efter.</em>
+                  </span>
+                </label>
+                <label class="wish-val-alt">
+                  <input type="radio" name="wishVis" value="visa" ${visible ? "checked" : ""} />
+                  <span>
+                    <strong><i class="ti ti-tag" aria-hidden="true"></i> Alla som tittar på huset</strong>
+                    <em>Priset syns som en prislapp på kartan och på husets sida.${(MITT_AGARSKAP?.niva || 0) >= 1 ? "" : " Den visas när ditt ägarskap är kontrollerat."}</em>
+                  </span>
+                </label>
+              </div>
 
               <button class="save-btn" id="saveWishPriceBtn">Spara önskepris</button>
 
@@ -6274,7 +6280,7 @@ function renderDashboard() {
   const wishBtn = document.getElementById("saveWishPriceBtn");
   if (wishBtn) wishBtn.onclick = async () => {
     const raw = document.getElementById("wishPriceInput").value;
-    const visible = document.getElementById("wishPriceVisible").checked;
+    const visible = document.querySelector('input[name="wishVis"]:checked')?.value === "visa";
     const digits = String(raw).replace(/\D/g, "");
     if (!loadState().ownerParcelId) return;
     const num = digits ? parseInt(digits, 10) : null;

@@ -2080,3 +2080,13 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .vag-text em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; margin-top: 3px; }
 .vag-pil { color: var(--ink-muted); font-size: 17px; flex-shrink: 0; }
 @media (max-width: 900px) { .vagar { grid-template-columns: 1fr; } }
+
+/* Önskepris: vem ser priset (30 nov 2026) */
+.wish-val { display: grid; gap: 8px; margin: 12px 0 14px; }
+.wish-val-rubrik { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.wish-val-alt { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border: 1px solid rgba(17,24,39,.12); border-radius: 12px; cursor: pointer; background: #fff; }
+.wish-val-alt:has(input:checked) { border-color: var(--green-600); background: var(--green-50, #FFF4F5); }
+.wish-val-alt input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green-600); flex-shrink: 0; }
+.wish-val-alt strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.wish-val-alt strong i { color: var(--green-600); margin-right: 3px; }
+.wish-val-alt em { display: block; font-style: normal; font-size: 12px; line-height: 1.45; color: var(--ink-soft); margin-top: 2px; }

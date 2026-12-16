@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-12-16c";
+const IFOUND_VERSION = "2026-12-16e";
 // Grafisk profil 3 "Björk" (vald 16 dec 2026): björkvitt, skiffer, lingonrött,
 // inget svart, inga feta typsnitt (högst 500). Logotypen: större ifound, mindre Home.
 // Logotyp A (beslut 16 dec 2026): handskrivet "Home" under ordbilden ifound,
@@ -6115,7 +6115,7 @@ function renderDashboard() {
               </button>
               <button class="vag" onclick="openByggbar()">
                 <span class="vag-ikon"><i class="ti ti-home-plus" aria-hidden="true"></i></span>
-                <span class="vag-text"><strong>Var går det att bygga?</strong><em>Rita ett område och se färdiga tomter och var en avstyckning är trolig.</em></span>
+                <span class="vag-text"><strong>Var kan jag bygga?</strong><em>Rita ett område och se färdiga tomter och var en avstyckning är trolig.</em></span>
                 <i class="ti ti-arrow-right vag-pil" aria-hidden="true"></i>
               </button>
               <button class="vag" onclick="navigate('welcome')">
@@ -6676,7 +6676,7 @@ function renderMapView() {
       <div class="map-overlay map-tr">
         <div class="glass-card map-toolbar">
           <button id="nearMeMapBtn" class="toolbar-btn"><i class="ti ti-current-location" aria-hidden="true"></i> Nära mig</button>
-          <button class="toolbar-btn bygg-btn" onclick="startByggbar()" title="Var går det att bygga?" aria-label="Var går det att bygga?"><i class="ti ti-home-plus" aria-hidden="true"></i><span class="bygg-btn-text"> Bygga?</span></button>
+          <button class="toolbar-btn bygg-btn" onclick="startByggbar()" title="Var kan jag bygga?" aria-label="Var kan jag bygga?"><i class="ti ti-home-plus" aria-hidden="true"></i><span class="bygg-btn-text"> Var kan jag bygga?</span></button>
           <button id="toggleMapStyleBtn" class="toolbar-btn">Kartvy</button>
         </div>
       </div>
@@ -7341,7 +7341,7 @@ function hamtaBevakningar() {
 try {
   const d = L.drawLocal?.draw?.handlers;
   if (d) {
-    d.rectangle.tooltip.start = "Dra över området.";
+    d.rectangle.tooltip.start = "Klicka och dra över området.";
     d.simpleshape.tooltip.end = "Släpp för att avsluta.";
     d.polygon.tooltip.start = "Tryck för att börja rita.";
     d.polygon.tooltip.cont = "Tryck för nästa hörn.";
@@ -7400,7 +7400,7 @@ function startByggbar(nytt = false) {
     if (_byggRitning) _byggRitning.handler = h;
     openPanel(ritlistHtml("bygg",
       fritt ? "Tryck ut hörnen. Avsluta på första punkten. Vi letar tomter i området (högst 5 km²)."
-            : "Dra över området där du vill hitta tomter (högst 5 km², ungefär en stadsdel).",
+            : (window.matchMedia?.("(pointer: coarse)").matches ? "Tryck" : "Klicka") + " och dra över området där du vill hitta en tomt. Vi föreslår platser där det kan gå att bygga (högst 5 km², ungefär en stadsdel).",
       fritt ? "Dra en rektangel i stället" : "Rita en egen form i stället"), "panel-mini");
     document.getElementById("byggAvbryt").onclick = () => { rensaByggbar(); closePanel(); };
     document.getElementById("byggByt").onclick = () => starta(!fritt);
@@ -7425,14 +7425,14 @@ async function onByggDrawCreated(e) {
   if (kvm != null && kvm > BYGGBAR_MAX_KVM) {
     openPanel(`
       <button class="panel-close" onclick="closePanel()" aria-label="Stäng">✕</button>
-      <div class="panel-eyebrow">Var går det att bygga?</div>
+      <div class="panel-eyebrow">Var kan jag bygga?</div>
       <div class="panel-name" style="font-size:15px;">Området är för stort</div>
       <div style="margin:12px 0;font-size:13px;color:var(--ink-soft);line-height:1.6;">Högst 5 km² går att undersöka på en gång. Zooma in och rita ett mindre område.</div>
       <button class="btn-primary" style="width:100%;justify-content:center;" onclick="startByggbar(true)">Rita igen</button>`);
     return;
   }
   openPanel(`
-    <div class="panel-eyebrow">Var går det att bygga?</div>
+    <div class="panel-eyebrow">Var kan jag bygga?</div>
     <div style="padding:28px 0;text-align:center;font-size:13px;color:var(--ink-muted);"><i class="ti ti-loader-2 bygg-snurr" aria-hidden="true"></i> Letar efter tomter …</div>`);
   let rader;
   try {
@@ -7441,7 +7441,7 @@ async function onByggDrawCreated(e) {
     console.warn("byggbar_omrade:", err.message);
     openPanel(`
       <button class="panel-close" onclick="closePanel()" aria-label="Stäng">✕</button>
-      <div class="panel-eyebrow">Var går det att bygga?</div>
+      <div class="panel-eyebrow">Var kan jag bygga?</div>
       <div style="margin:12px 0;font-size:13px;color:var(--ink-soft);line-height:1.6;">${escapeHtmlBasic(err.anvandarText || "Det gick inte att undersöka området just nu. Försök igen om en stund.")}</div>
       <button class="btn-primary" style="width:100%;justify-content:center;" onclick="startByggbar(true)">Rita igen</button>`);
     return;
@@ -7500,7 +7500,7 @@ function visaByggLista() {
     </button>`;
   openPanel(`
     <button class="panel-close" onclick="closePanel()" aria-label="Stäng">✕</button>
-    <div class="panel-eyebrow">Var går det att bygga?</div>
+    <div class="panel-eyebrow">Var kan jag bygga?</div>
     <div class="panel-name" style="font-size:16px;">${rader.length ? `${rader.length} ${rader.length === 1 ? "tomt" : "tomter"} att titta närmare på` : "Inga tomter hittades"}</div>
     ${rader.length ? `
       <div class="bygg-summa">
@@ -7528,7 +7528,7 @@ function visaByggTomt(fid) {
   openPanel(`
     <button class="panel-close" onclick="closePanel()" aria-label="Stäng">✕</button>
     <button class="bygg-tillbaka" onclick="visaByggLista()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Alla tomter i området</button>
-    <div class="panel-eyebrow">Var går det att bygga?</div>
+    <div class="panel-eyebrow">Var kan jag bygga?</div>
     <div class="panel-name beteckning" style="font-size:20px;">${escapeHtmlBasic(r.beteckning || "")}</div>
     <div style="margin:8px 0 12px;">${byggChip(r.betyg)}</div>
     <ul class="bygg-skal">${skal}</ul>

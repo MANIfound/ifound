@@ -85,7 +85,11 @@ textarea.input { min-height: 100px; resize: vertical; line-height: 1.6; }
 .welcome-nav .logo-text { color: var(--header-text); }
 .welcome-nav .logo-text em { color: inherit; }
 .welcome-nav .btn-ghost { color: var(--header-text); border-color: transparent; }
-.logo { display: flex; align-items: center; gap: 9px; }
+.logo { display: flex; align-items: flex-start; gap: 9px; }
+/* Logotyp A: ordbilden ifound med handskrivet Home under (som Ifound Travel). */
+.logo-ord { display: flex; flex-direction: column; align-items: flex-start; }
+.logo-ord .logo-text { line-height: 1; }
+.logo-home { display: block; width: 58px; height: auto; margin: 1px 0 0 -1px; color: var(--accent); }
 .logo-text { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
 .logo-text em { font-style: normal; color: inherit; }
 .nav-badge { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
@@ -2120,3 +2124,13 @@ h1, h2, h3, .door-title, .bn-title, .bn-h2, .bn-cta-title, .how-heading,
 .bevis-snart { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
 .bevis-snart i { color: var(--green-600); font-size: 16px; }
 .ritlist-byt { display: block; margin-top: 3px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--green-600); text-decoration: underline; }
+
+/* "Är det här ditt hus?" i fastighetspanelen (30 nov 2026) — ersätter besökar-/ägarläget */
+.agar-rad { display: flex; align-items: center; gap: 11px; width: 100%; margin: 0 0 12px; padding: 11px 12px; border-radius: 12px; border: 1px dashed rgba(17,24,39,.22); background: #fff; text-align: left; cursor: pointer; font-family: var(--font-body); color: var(--ink); }
+.agar-rad:hover { border-color: var(--green-600); border-style: solid; }
+.agar-rad > i:first-child { font-size: 22px; color: var(--green-600); flex-shrink: 0; }
+.agar-rad span { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+.agar-rad strong { display: block; font-size: 13.5px; color: var(--ink); }
+.agar-rad-pil { color: var(--ink-muted); font-size: 16px; }
+.agar-rad-egen { cursor: default; border-style: solid; border-color: var(--green-100); background: var(--green-50, #FFF4F5); }
+.agar-rad-egen button { flex: none; border: none; background: var(--green-600); color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font-body); }

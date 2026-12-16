@@ -12,7 +12,11 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-11-30l";
+const IFOUND_VERSION = "2026-12-16a";
+// Logotyp A (beslut 16 dec 2026): handskrivet "Home" under ordbilden ifound,
+// som Ifound Travel. Mattias egen handstil, avritad från foto — ska ritas om
+// av formgivare. Färgen styrs av CSS (.logo-home, currentColor).
+const HOME_SIGNATUR = '<svg class="logo-home" role="img" aria-label="Home" xmlns="http://www.w3.org/2000/svg" viewBox="98 98 2807 1321"><g transform="translate(0.000000,1500.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M4527 13906 c-70 -25 -102 -76 -112 -182 -4 -32 -16 -99 -27 -149 -34 -149 -31 -233 12 -292 50 -70 210 -392 210 -422 0 -14 -10 -46 -21 -71 -12 -25 -32 -79 -46 -120 -23 -71 -41 -107 -109 -225 -40 -68 -40 -164 -1 -250 15 -31 27 -70 27 -86 0 -52 -61 -381 -76 -410 -24 -48 -36 -171 -39 -409 -3 -297 -19 -466 -53 -545 -25 -58 -25 -67 -24 -253 1 -159 -1 -200 -15 -234 -19 -49 -24 -339 -9 -595 9 -153 9 -153 -37 -198 -26 -25 -51 -61 -57 -83 -25 -83 -38 -574 -20 -732 12 -102 -2 -225 -31 -282 -46 -90 -83 -437 -54 -511 16 -43 16 -58 5 -175 -8 -82 -10 -164 -5 -228 11 -151 10 -173 -18 -269 -44 -150 -46 -227 -8 -312 79 -181 7 -387 -164 -469 -94 -46 -285 -50 -443 -9 -53 13 -149 31 -212 40 -63 8 -142 20 -175 26 -76 14 -169 4 -251 -27 -64 -24 -65 -24 -154 -8 -50 8 -161 17 -248 18 -86 2 -188 9 -226 16 -120 22 -286 0 -286 -37 0 -7 19 -32 43 -56 23 -23 68 -74 99 -113 91 -114 102 -117 366 -111 174 4 233 9 297 26 105 27 133 26 191 -5 39 -21 69 -28 149 -34 76 -5 114 -13 160 -34 168 -76 289 -97 532 -94 294 4 308 -9 283 -257 -5 -55 -14 -203 -20 -330 -5 -126 -14 -273 -20 -325 -5 -52 -14 -171 -20 -265 -14 -241 -17 -263 -53 -325 -32 -56 -51 -286 -48 -585 4 -354 1 -682 -8 -785 -7 -87 -7 -182 0 -317 8 -137 7 -202 0 -230 -38 -131 -20 -441 35 -615 41 -131 42 -160 8 -240 -22 -53 -24 -67 -15 -98 27 -92 44 -197 51 -320 5 -79 14 -149 23 -170 8 -19 18 -56 21 -82 26 -179 232 -209 352 -51 47 61 50 102 20 228 -30 124 -32 178 -10 272 23 100 15 161 -36 259 -58 110 -66 184 -54 505 5 137 5 276 0 315 -5 41 -4 138 2 238 9 139 8 181 -4 245 -11 58 -15 142 -13 351 1 161 -3 331 -11 410 -11 119 -10 144 4 214 9 44 21 156 26 250 25 448 50 795 59 831 16 61 13 132 -10 245 -11 56 -19 121 -16 144 3 22 10 88 17 144 27 239 96 306 305 300 55 -1 143 1 195 6 85 7 109 5 225 -19 142 -30 171 -30 565 -5 207 13 431 -10 548 -57 58 -23 70 -24 175 -18 83 5 136 3 202 -9 61 -10 139 -15 240 -13 150 2 150 2 238 -38 150 -66 157 -134 30 -281 -60 -70 -65 -78 -104 -191 -17 -48 -42 -108 -56 -132 -14 -25 -38 -79 -53 -120 -15 -42 -48 -127 -74 -189 -54 -134 -57 -175 -21 -282 14 -42 25 -96 25 -126 0 -66 24 -121 124 -292 87 -148 94 -155 201 -212 342 -183 405 -194 673 -111 91 28 162 43 220 47 81 6 90 9 138 45 28 21 83 52 124 69 40 16 94 43 121 60 26 16 79 39 117 50 148 45 274 123 407 250 44 42 114 96 155 120 162 94 314 234 384 354 23 39 63 87 98 118 33 28 68 68 79 90 37 72 175 198 284 259 117 64 122 76 81 169 -37 82 -36 179 3 309 16 53 34 141 39 196 7 71 18 116 36 155 20 42 26 71 26 125 1 97 13 144 49 177 43 40 56 95 52 208 -9 215 -4 376 13 472 13 70 16 117 11 165 -4 38 -7 163 -8 278 -3 253 -13 290 -140 495 -75 122 -211 196 -342 184 -49 -4 -91 -1 -139 10 -70 17 -70 17 -145 -19 -173 -83 -233 -128 -266 -200 -21 -49 -24 -52 -83 -68 -90 -25 -113 -76 -71 -159 18 -36 20 -52 15 -122 -7 -84 19 -270 43 -315 28 -52 79 -9 115 98 14 40 41 97 60 125 19 28 53 76 74 107 41 59 72 157 72 226 0 104 83 148 165 88 17 -12 50 -27 75 -34 80 -23 175 -146 190 -248 5 -32 16 -94 25 -138 21 -102 39 -387 38 -580 -1 -82 -2 -193 -2 -245 0 -57 -9 -140 -23 -208 -19 -98 -20 -117 -9 -145 26 -64 25 -76 -12 -136 -67 -108 -225 -419 -241 -473 -8 -30 -34 -82 -57 -117 -39 -57 -43 -69 -51 -154 -29 -318 -29 -318 -145 -397 -43 -29 -105 -80 -139 -114 -83 -83 -168 -155 -234 -199 -30 -19 -88 -72 -128 -116 -40 -44 -100 -97 -133 -118 -33 -21 -79 -50 -103 -65 -23 -15 -82 -37 -131 -48 -97 -23 -139 -44 -171 -87 -34 -46 -233 -179 -304 -203 -137 -46 -571 -60 -671 -21 -83 32 -142 99 -213 244 -65 131 -66 165 -15 285 38 86 181 516 205 612 22 90 26 97 73 140 27 25 58 63 69 85 11 23 46 65 77 95 31 30 66 71 77 90 30 49 68 89 103 107 16 9 71 57 123 107 108 106 124 116 206 127 246 33 260 39 388 157 42 39 86 76 99 83 32 17 88 62 168 135 81 74 140 97 258 99 76 1 86 4 112 29 56 54 64 183 21 316 -10 30 -21 100 -24 155 -14 217 -30 222 -123 36 -89 -177 -121 -201 -272 -201 -229 -1 -317 -27 -373 -112 -57 -84 -57 -90 5 -156 123 -130 105 -163 -86 -166 -87 -1 -117 17 -117 71 0 65 -64 113 -150 113 -75 0 -158 -104 -171 -212 -13 -113 -64 -161 -214 -203 -33 -9 -85 -25 -115 -37 -104 -38 -195 -49 -460 -54 -179 -3 -275 -10 -322 -20 -53 -13 -81 -14 -140 -5 -40 5 -125 13 -188 16 -128 6 -170 13 -385 62 -181 42 -410 58 -690 48 -202 -7 -251 0 -428 59 -56 18 -136 37 -177 41 -124 11 -221 60 -257 128 -25 49 -22 186 7 262 53 144 52 139 29 264 -23 121 -22 269 2 371 6 27 9 130 7 255 -2 191 -1 213 16 245 11 19 25 69 32 110 7 41 20 109 29 150 14 61 17 121 14 330 -3 295 -4 259 9 555 6 127 17 262 25 300 45 210 73 459 66 585 -7 112 -2 168 24 270 26 101 27 122 37 520 11 422 14 462 43 560 23 76 35 197 47 455 13 297 15 319 46 405 25 69 27 88 28 235 1 88 7 204 14 258 11 84 11 118 -3 242 -18 161 -19 189 -10 491 16 508 -49 654 -258 580z"/> <path d="M1805 13774 c-118 -64 -142 -135 -157 -454 -14 -316 -14 -327 20 -412 48 -120 56 -196 33 -303 -32 -143 -27 -168 55 -288 47 -69 44 -111 -31 -347 -13 -41 -18 -93 -19 -205 -1 -82 -8 -189 -15 -236 -13 -79 -12 -95 10 -215 37 -208 37 -251 -5 -380 -26 -81 -36 -129 -36 -176 0 -36 -9 -109 -20 -163 -15 -71 -20 -128 -19 -209 3 -109 2 -113 -39 -218 -56 -141 -63 -203 -60 -528 3 -260 2 -278 -19 -335 -51 -143 -74 -245 -82 -368 -5 -68 -12 -130 -17 -138 -4 -7 -11 -119 -15 -249 -5 -195 -10 -251 -30 -330 -20 -82 -22 -115 -19 -240 9 -423 -5 -609 -55 -710 -65 -131 -69 -152 -43 -233 22 -68 22 -68 -6 -124 -22 -46 -29 -78 -36 -167 -5 -61 -14 -162 -20 -225 -13 -124 -10 -148 26 -264 35 -114 27 -251 -21 -323 -9 -14 -26 -74 -37 -133 -11 -58 -26 -142 -34 -186 -25 -128 -26 -613 -2 -729 24 -119 23 -183 -7 -320 -36 -168 -34 -255 10 -395 34 -109 34 -110 20 -178 -17 -84 -5 -401 18 -473 34 -104 59 -232 63 -330 3 -58 11 -127 19 -155 7 -27 18 -75 24 -106 7 -32 31 -88 57 -132 25 -43 53 -103 61 -135 41 -160 155 -255 308 -257 66 -1 100 -6 128 -20 146 -73 545 192 437 290 -31 28 -107 17 -347 -49 -84 -24 -134 -2 -286 123 -118 98 -149 202 -129 434 13 148 11 164 -52 422 -40 168 -42 186 -23 282 22 111 16 1162 -7 1260 -18 75 -19 86 -16 393 2 283 30 432 90 485 19 17 36 20 111 20 90 0 90 0 124 -40 65 -77 80 -36 57 160 -17 142 -39 194 -98 231 -80 51 -101 76 -123 149 -54 172 -54 343 -2 465 44 101 49 158 22 237 -26 77 -26 102 -1 150 16 33 20 65 24 233 3 113 9 208 16 225 7 17 13 82 15 145 2 96 8 132 34 214 26 82 31 116 31 195 0 108 32 362 53 431 29 91 47 261 57 535 16 407 22 458 70 615 40 131 42 138 35 225 -16 189 -5 473 20 540 12 33 25 98 29 145 4 47 15 139 24 205 10 71 16 165 14 230 -1 65 4 155 14 220 14 95 15 150 6 400 -9 289 -9 289 21 375 41 114 49 369 18 565 -31 188 -36 316 -17 414 33 171 23 271 -34 356 -74 110 -133 142 -195 109z"/> <path d="M11112 7180 c-88 -54 -100 -174 -28 -282 103 -158 78 -286 -65 -329 -113 -34 -145 -90 -84 -149 41 -40 75 -123 75 -183 -1 -54 -22 -101 -104 -223 -99 -149 -93 -177 55 -234 93 -35 198 -96 334 -192 50 -35 151 -97 225 -138 135 -75 135 -75 210 -74 103 1 209 27 310 77 85 42 85 42 127 122 125 240 286 235 334 -10 12 -65 5 -56 184 -219 153 -139 170 -149 245 -143 117 8 327 124 375 205 17 30 45 62 62 73 17 11 49 44 71 73 91 120 161 113 300 -30 144 -149 254 -177 409 -105 69 31 102 41 142 41 63 0 93 15 151 75 84 88 245 165 342 165 73 0 169 -74 215 -165 14 -27 49 -79 78 -115 28 -36 66 -86 84 -111 33 -48 71 -73 156 -107 28 -11 92 -45 143 -75 66 -39 110 -58 153 -66 72 -12 86 -22 109 -76 23 -52 43 -69 114 -95 32 -12 92 -46 135 -76 113 -80 139 -92 242 -108 52 -8 148 -34 214 -57 115 -39 126 -41 263 -44 191 -5 369 -22 468 -46 72 -17 124 -19 450 -20 365 -1 440 3 619 37 108 20 321 14 399 -10 75 -24 261 -8 386 34 124 42 336 51 745 32 355 -17 470 -12 655 27 136 29 163 31 425 36 367 8 478 29 662 125 62 32 364 59 461 40 99 -18 246 -8 347 24 87 28 167 32 310 16 225 -26 256 -25 306 9 86 58 281 95 459 86 132 -6 158 -4 285 20 134 26 145 27 260 15 151 -15 171 -8 263 91 80 86 111 102 173 87 113 -26 278 6 287 56 11 55 -54 96 -169 106 -56 5 -85 13 -108 29 -70 50 -157 38 -484 -66 -75 -24 -85 -25 -250 -18 -160 6 -176 6 -233 -14 -93 -33 -249 -50 -352 -40 -67 7 -98 6 -137 -5 -27 -8 -88 -20 -135 -26 -47 -6 -133 -17 -192 -24 -71 -9 -125 -23 -160 -39 -52 -25 -346 -51 -538 -48 -278 4 -317 3 -400 -18 -69 -17 -136 -23 -366 -31 -154 -5 -287 -11 -295 -14 -22 -8 -340 -44 -489 -56 -74 -6 -182 -19 -240 -30 -110 -20 -414 -37 -825 -47 -231 -6 -231 -6 -320 30 -50 19 -100 38 -112 42 -36 10 -128 -12 -213 -50 -97 -44 -210 -55 -361 -35 -89 12 -105 11 -156 -4 -57 -17 -60 -17 -183 9 -125 26 -125 26 -675 29 -329 2 -566 -1 -590 -7 -40 -10 -368 38 -445 64 -46 16 -65 60 -65 149 1 90 18 128 85 178 25 19 55 48 68 65 12 18 42 44 65 59 73 47 97 69 118 109 11 22 48 61 84 89 35 28 80 73 100 101 27 39 50 57 93 76 31 13 80 42 107 63 64 49 93 60 161 60 109 0 128 17 198 180 85 201 116 493 64 601 -62 125 -121 155 -282 144 -127 -9 -130 -10 -331 -146 -170 -114 -221 -163 -266 -250 -46 -90 -121 -172 -237 -259 -159 -119 -184 -147 -238 -270 -51 -119 -60 -130 -131 -177 -29 -18 -71 -58 -92 -87 -76 -102 -178 -143 -277 -112 -93 29 -305 258 -344 371 -54 156 -101 189 -226 162 -66 -14 -79 -14 -115 -2 -103 37 -198 4 -239 -82 -35 -71 -52 -87 -172 -165 -232 -150 -361 -151 -428 -4 -15 34 -44 76 -64 95 -34 33 -81 147 -101 249 -13 64 -124 139 -193 129 -37 -5 -148 -64 -189 -100 -13 -11 -32 -45 -43 -75 -11 -29 -31 -68 -45 -86 -13 -17 -37 -64 -54 -104 -115 -285 -355 -317 -433 -58 -11 39 -29 82 -38 96 -38 55 -62 116 -77 194 -28 152 -85 206 -203 191 -70 -9 -100 -25 -138 -73 -17 -21 -49 -51 -72 -67 -38 -26 -65 -63 -205 -280 -16 -25 -40 -63 -53 -84 -25 -43 -116 -125 -167 -151 -42 -22 -157 -7 -251 33 -32 13 -81 34 -109 45 -27 11 -77 28 -109 37 -96 27 -178 112 -211 220 -35 114 -33 125 36 250 73 133 77 152 50 239 -29 94 -27 130 13 212 94 191 113 319 53 375 -62 58 -146 75 -205 39z m5813 -760 c12 -39 -44 -103 -101 -113 -10 -2 -38 -22 -61 -45 -49 -47 -94 -60 -147 -42 -104 34 -23 110 144 135 6 1 46 33 76 61 38 37 78 38 89 4z"/> <path d="M28800 6177 c-30 -13 -73 -33 -95 -45 -22 -12 -49 -22 -60 -22 -11 0 -51 -12 -90 -25 -38 -14 -121 -34 -182 -45 -62 -12 -127 -27 -146 -35 -94 -39 -366 -85 -509 -85 -85 0 -184 -18 -298 -54 -41 -13 -124 -32 -185 -41 -60 -9 -173 -32 -250 -51 -241 -60 -257 -63 -365 -73 -62 -6 -141 -21 -192 -37 -85 -26 -90 -27 -170 -14 -117 18 -377 0 -445 -30 -85 -38 -404 -92 -503 -85 -59 4 -133 0 -245 -15 -195 -25 -195 -25 -195 -140 0 -101 11 -115 105 -135 110 -23 206 -15 345 30 25 8 117 21 205 30 192 18 259 31 277 52 33 40 70 44 154 16 117 -38 256 -43 303 -11 69 47 69 47 124 32 80 -21 131 -17 207 16 38 17 71 30 74 30 4 0 39 16 79 35 39 19 99 39 132 44 33 6 96 17 140 25 44 9 98 15 120 16 22 0 72 6 110 15 39 8 138 28 220 45 202 42 316 66 465 100 69 16 146 31 172 35 61 8 208 76 273 126 40 30 73 44 155 64 66 17 120 37 145 55 22 15 60 33 85 41 61 17 188 96 196 121 13 44 -68 51 -156 15z"/> </g></svg>';
 
 // Mäklardemon (lokala demokonton, påhittade objekt och meddelanden) är dold
 // inför testpersonerna. Koden ligger kvar; true visar den igen.
@@ -3932,7 +3936,9 @@ function _renderParcelPanelInner(feature) {
   const state = loadState();
   const pid = getParcelId(feature);
   const name = prettyName(feature);
-  const mode = document.getElementById("modeSelect")?.value || loadSavedMapMode();
+  // Besökar-/ägarläget togs bort 30 nov 2026 — det var svårt att förstå.
+  // Panelen är alltid densamma; "Är det här ditt hus?" finns i den.
+  const mode = "visitor";
   const meta = getParcelMeta(feature);
   const _g = GILLANDE[pid];
   const likes = _g ? _g.antal : 0;   // siffran kommer bara från servern
@@ -3965,7 +3971,7 @@ function _renderParcelPanelInner(feature) {
   const formLabel = isBrf ? "Bostadsrättsförening"
                   : isRental ? "Hyresfastighet"
                   : isMulti ? "Flerbostadshus"
-                  : "Besökarläge";
+                  : "Fastighet";
 
   rememberParcelName(pid, name);
   const _c = parcelCentroid(feature);
@@ -4207,12 +4213,25 @@ function _renderParcelPanelInner(feature) {
       ${own ? "" : `<div class="wish-banner-note">Fastigheten är inte till salu — men ägaren har angett vad de skulle kunna tänka sig.</div>`}`;
     })()}
     ${teaserHtml}
+    ${isOwner ? `
+      <div class="agar-rad agar-rad-egen">
+        <i class="ti ti-home-check" aria-hidden="true"></i>
+        <span><strong>Din fastighet</strong>${state.claimStatus === "verified" ? "Du är godkänd ägare." : "Vi granskar din ansökan."}</span>
+        <button onclick="navigate('dashboard')">Min sida</button>
+      </div>`
+    : ""}
     <div class="panel-meta">${metaRows}</div>
     <div class="panel-actions">
       <button id="likeBtn"     class="panel-btn ${iLiked      ? "active-like"     : ""}"><i class="ti ti-thumb-up"></i> ${iLiked ? "Gillad" : "Gilla"}</button>
       <button id="interestBtn" class="panel-btn ${iInterested ? "active-interest" : ""}"><i class="ti ti-star"></i> ${isMulti ? (iInterested ? "Intresseanmäld" : "Vill bo här") : (iInterested ? "Intresserad" : "Markera intresse")}</button>
     </div>
     <div style="text-align:center;margin:-2px 0 8px;"><button onclick="visaSkillnadGillaIntresse()" style="background:none;border:none;padding:4px;cursor:pointer;font-family:var(--font-body);font-size:12px;color:var(--ink-muted);text-decoration:underline;">Gilla eller intresse – vad är skillnaden?</button></div>
+    ${(!isOwner && !isClaimed && !teaserHtml) ? `
+      <button class="agar-rad" id="agarRadBtn">
+        <i class="ti ti-home-question" aria-hidden="true"></i>
+        <span><strong>Är det här ditt hus?</strong>${isBrf ? "Föreningens styrelse kan koppla fastigheten till ett konto." : "Koppla det till ditt konto och se vem som är intresserad."}</span>
+        <i class="ti ti-chevron-right agar-rad-pil" aria-hidden="true"></i>
+      </button>` : ""}
     <!-- "Följ fastigheten" dold 25 okt: följningar låg bara lokalt och
          ingen notis skickades. Kommer tillbaka med e-postnotiserna. -->
     ${(iLiked || iInterested) && !myPhoto ? `
@@ -4257,19 +4276,20 @@ function _renderParcelPanelInner(feature) {
   const anmalInnehallBtn = document.getElementById("anmalInnehallBtn");
   if (anmalInnehallBtn && bo) anmalInnehallBtn.onclick = () => anmalInnehall(pid, bo.agarskap_id, name);
 
-  if (document.getElementById("teaserClaimBtn")) {
-    document.getElementById("teaserClaimBtn").onclick = () => {
-      const session = loadSession();
-      if (!session?.email) {
-        openAuthModal('reg');
-        toast("Skapa ett konto för att claima din fastighet.");
-        return;
-      }
-      const sel = document.getElementById("modeSelect");
-      if (sel) { sel.value = "owner"; saveMapMode("owner"); }
-      renderParcelPanel(feature);
-    };
-  }
+  // "Claima fastigheten" och "Är det här ditt hus?" går direkt till ansökan
+  // (utloggad: konto först, huset kommer ihåg).
+  const tillAnsokan = () => {
+    if (isOwner) { navigate("dashboard"); return; }
+    if (KONTO && state.claimStatus === "verified") {
+      toast("Du har redan en godkänd fastighet. Byt fastighet på Min sida först.");
+      return;
+    }
+    openClaimModal({ pid, name });
+  };
+  const teaserClaim = document.getElementById("teaserClaimBtn");
+  if (teaserClaim) teaserClaim.onclick = tillAnsokan;
+  const agarRad = document.getElementById("agarRadBtn");
+  if (agarRad) agarRad.onclick = tillAnsokan;
 
   const pcBtn = document.getElementById("postcardBtn");
   if (pcBtn) pcBtn.onclick = () => openPostcardModal(pid, name);
@@ -4948,7 +4968,7 @@ function renderWelcome() {
         <div class="nav-left">
           <div class="logo" style="cursor:default;">
             <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${user?.name || ""}!</div>` : ''}
         </div>
@@ -5373,7 +5393,7 @@ function renderBuildNew() {
           <button class="tillbaka-knapp" onclick="tillbaka()" aria-label="Tillbaka"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
             <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${user?.name || ""}!</div>` : ''}
         </div>
@@ -5557,7 +5577,7 @@ function renderSaved() {
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
             <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
         </div>
         <div class="nav-center">
@@ -5683,7 +5703,7 @@ function renderFeed() {
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
             <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
         </div>
         <div class="nav-center">
@@ -6039,7 +6059,7 @@ function renderDashboard() {
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
             <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           <div class="nav-greeting">Hej, ${user?.name || ""}!</div>
         </div>
@@ -6321,7 +6341,7 @@ function renderDashboard() {
 
               <div class="act-row"><div class="act-dot"></div>Utforska fastigheter på kartan</div>
               <div class="act-row"><div class="act-dot"></div>Markera intresse på objekt du gillar</div>
-              <div class="act-row"><div class="act-dot"></div>Välj ägarläge och koppla din fastighet</div>
+              <div class="act-row"><div class="act-dot"></div>Tryck på ditt hus på kartan och välj "Är det här ditt hus?"</div>
               <div class="act-row"><div class="act-dot"></div>Se vem som är intresserad av din bostad</div>
             </div>
             <div class="card">
@@ -6624,7 +6644,7 @@ function renderMapView() {
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
             <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-            <span class="logo-text">i<em>found</em></span>
+            <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${getCurrentUser()?.name || ""}!</div>` : ''}
         </div>
@@ -6653,10 +6673,6 @@ function renderMapView() {
 
       <div class="map-overlay map-tr">
         <div class="glass-card map-toolbar">
-          <select id="modeSelect" class="toolbar-select">
-            <option value="visitor" ${savedMode==="visitor"?"selected":""}>Besökarläge</option>
-            ${isLoggedIn ? '<option value="owner" ' + (savedMode==="owner"?"selected":"") + '>Ägarläge</option>' : ''}
-          </select>
           <button id="nearMeMapBtn" class="toolbar-btn"><i class="ti ti-current-location" aria-hidden="true"></i> Nära mig</button>
           <button class="toolbar-btn bygg-btn" onclick="startByggbar()" title="Var går det att bygga?" aria-label="Var går det att bygga?"><i class="ti ti-home-plus" aria-hidden="true"></i><span class="bygg-btn-text"> Bygga?</span></button>
           <button id="toggleMapStyleBtn" class="toolbar-btn">Kartvy</button>
@@ -6711,7 +6727,7 @@ function renderMapView() {
     document.getElementById("toggleMapStyleBtn").textContent = currentBase === "map" ? "Flygfoto" : "Kartvy";
   };
 
-  document.getElementById("modeSelect").addEventListener("change", e => {
+  document.getElementById("modeSelect")?.addEventListener("change", e => {
     if (e.target.value === "owner" && !loadSession()?.email) {
       e.target.value = "visitor";
       openAuthModal("reg");
@@ -8637,13 +8653,13 @@ function openClaimModal(fastighet) {
     }
     return;
   }
-  // Utan vald fastighet: till kartan i ägarläge. Beteckningen skrivs aldrig
+  // Utan vald fastighet: till kartan, där panelen har "Är det här ditt hus?". Beteckningen skrivs aldrig
   // för hand — den måste vara en riktig fastighet ur registret.
   if (!fastighet?.pid) {
     saveMapMode("owner");
     currentView = "map";
     render();
-    toast("Klicka på din fastighet på kartan och välj Detta är min fastighet.");
+    toast("Tryck på ditt hus på kartan och välj ”Är det här ditt hus?”");
     return;
   }
   window._claimFastighet = { pid: String(fastighet.pid), name: fastighet.name || "" };

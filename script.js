@@ -12,7 +12,7 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-12-16b";
+const IFOUND_VERSION = "2026-12-16c";
 // Grafisk profil 3 "Björk" (vald 16 dec 2026): björkvitt, skiffer, lingonrött,
 // inget svart, inga feta typsnitt (högst 500). Logotypen: större ifound, mindre Home.
 // Logotyp A (beslut 16 dec 2026): handskrivet "Home" under ordbilden ifound,

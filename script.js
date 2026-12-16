@@ -12,7 +12,9 @@ const LS_MAP_MODE= "prop_map_mode_v1";
 // =========================
 // Räknas upp vid varje leverans. Syns överst i Console när sidan laddas,
 // så att det går att se vilken version webbläsaren faktiskt kör.
-const IFOUND_VERSION = "2026-12-16a";
+const IFOUND_VERSION = "2026-12-16b";
+// Grafisk profil 3 "Björk" (vald 16 dec 2026): björkvitt, skiffer, lingonrött,
+// inget svart, inga feta typsnitt (högst 500). Logotypen: större ifound, mindre Home.
 // Logotyp A (beslut 16 dec 2026): handskrivet "Home" under ordbilden ifound,
 // som Ifound Travel. Mattias egen handstil, avritad från foto — ska ritas om
 // av formgivare. Färgen styrs av CSS (.logo-home, currentColor).
@@ -375,13 +377,13 @@ function samtalKortHtml() {
         <div style="font-size:12px;color:var(--ink-muted);margin-top:1px;">${x.roll === "agare" ? "Från " + escapeHtmlBasic(x.motpart) + " · till dig som ägare" : "Till ägaren"}</div>
         <div style="font-size:12.5px;color:${x.olasta ? "var(--ink)" : "var(--ink-soft)"};font-weight:${x.olasta ? 600 : 400};margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtmlBasic(x.senaste_text || "")}</div>
       </div>
-      ${x.olasta ? `<span style="background:var(--green-600);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px;flex-shrink:0;margin-top:2px;">${x.olasta}</span>` : ""}
+      ${x.olasta ? `<span style="background:var(--green-600);color:#fff;border-radius:999px;font-size:11px;font-weight:500;padding:2px 8px;flex-shrink:0;margin-top:2px;">${x.olasta}</span>` : ""}
     </button>`;
   return `
     <div class="card" id="samtalKort" style="margin-bottom:12px;">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>Meddelanden</span>
-        ${olastaTotalt() ? `<span style="background:var(--green-600);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 9px;">${olastaTotalt()} nya</span>` : ""}
+        ${olastaTotalt() ? `<span style="background:var(--green-600);color:#fff;border-radius:999px;font-size:11px;font-weight:500;padding:2px 9px;">${olastaTotalt()} nya</span>` : ""}
       </div>
       ${lista === null ? `<div style="font-size:12.5px;color:var(--ink-muted);">Hämtar…</div>`
         : lista.length ? lista.map(rad).join("")
@@ -403,7 +405,7 @@ async function openSamtal(id) {
           <div class="beteckning" style="font-size:12px;color:var(--ink);">${escapeHtmlBasic(x.beteckning || "Fastighet")}</div>
           ${x.roll === "agare"
             ? `<button class="samtal-profil-lank" onclick="visaIntressentProfil('${escapeHtmlBasic(x.id)}')">${escapeHtmlBasic(x.motpart)} <span>Visa profil</span></button>`
-            : `<div style="font-size:15px;font-weight:700;color:var(--ink);margin-top:3px;">Ägaren</div>`}
+            : `<div style="font-size:15px;font-weight:500;color:var(--ink);margin-top:3px;">Ägaren</div>`}
         </div>
         <button id="samtalStang" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink-soft);flex-shrink:0;">✕</button>
       </div>
@@ -687,7 +689,7 @@ function profilKortHtml(redigera = false) {
          <button class="save-btn" style="flex:1;" onclick="sparaProfilDash()">Spara</button>
          ${klar ? `<button class="panel-btn" style="flex:none;" onclick="document.getElementById('profilKort').outerHTML = profilKortHtml()">Avbryt</button>` : ""}
        </div>`
-    : `<div style="font-size:15px;font-weight:700;color:var(--ink);">@${escapeHtmlBasic(mittAnvandarnamn())}</div>
+    : `<div style="font-size:15px;font-weight:500;color:var(--ink);">@${escapeHtmlBasic(mittAnvandarnamn())}</div>
        ${KONTO.presentation ? `<div style="font-size:13px;color:var(--ink-soft);line-height:1.55;margin-top:4px;">”${escapeHtmlBasic(KONTO.presentation)}”</div>` : ""}
        <div class="profil-falt-hjalp">Det här ser ägare du skriver till.</div>
        <button class="panel-btn" style="margin-top:10px;" onclick="document.getElementById('profilKort').outerHTML = profilKortHtml(true)"><i class="ti ti-pencil"></i> Ändra</button>`;
@@ -1030,7 +1032,7 @@ function samlaFakta() {
 // exakt där man var. Öppnas från panelen ("Besök husets sida") och från
 // popupen på en röd nål.
 
-const HUS_FALLBILD = `<svg width="56" height="68" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="#fff"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="#fff"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>`;
+const HUS_FALLBILD = `<svg width="56" height="68" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="#fff"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="#fff"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>`;
 
 let _husObserver = null;
 
@@ -1192,10 +1194,10 @@ function bostadBlockHtml(pid, name, bo, isOwner) {
   const esc = s => escapeHtmlBasic(String(s || ""));
   return `
     <div class="bostad-block" style="margin:10px 0 4px;padding:12px 14px;background:#fff;border:1px solid var(--hairline);border-radius:16px;">
-      <div style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin-bottom:6px;">Ägaren berättar</div>
-      ${bo.rubrik ? `<div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:6px;">${esc(bo.rubrik)}</div>` : ""}
+      <div style="font-size:10.5px;font-weight:500;color:var(--ink-muted);margin-bottom:6px;">Ägaren berättar</div>
+      ${bo.rubrik ? `<div style="font-family:var(--font-display);font-size:15px;font-weight:500;color:var(--ink);line-height:1.3;margin-bottom:6px;">${esc(bo.rubrik)}</div>` : ""}
       ${bo.beskrivning ? `<div class="bostad-text" style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;white-space:pre-wrap;">${esc(bo.beskrivning)}</div>` : ""}
-      ${faktaSammanfattning(bo.fakta) ? `<div style="font-size:12.5px;font-weight:600;color:var(--ink);margin-top:8px;">${esc(faktaSammanfattning(bo.fakta))}</div>` : ""}
+      ${faktaSammanfattning(bo.fakta) ? `<div style="font-size:12.5px;font-weight:500;color:var(--ink);margin-top:8px;">${esc(faktaSammanfattning(bo.fakta))}</div>` : ""}
       ${bilder.length ? `
       <div class="bostad-bilder" style="display:grid;grid-template-columns:repeat(${Math.min(bilder.length, 3)},1fr);gap:6px;margin-top:10px;">
         ${bilder.map(s => `<img src="${bildUrl(s)}" alt="" loading="lazy" onclick="visaBild('${bildUrl(s)}')" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block;" />`).join("")}
@@ -1746,8 +1748,8 @@ function ensureMapMounted() {
 // och fokusmarkeringen försvann så fort musen passerade fastigheten.
 // =========================
 const PARCEL_STYLE_BASE        = { color: "rgba(255,255,255,0.75)", weight: 1, fillOpacity: 0.001, fillColor: "#ffffff" };
-const PARCEL_STYLE_HOVER       = { color: "#E3132C", weight: 2, fillOpacity: 0.06,  fillColor: "#ffffff" };
-const PARCEL_STYLE_CLICK       = { color: "#E3132C", weight: 2, fillOpacity: 0.001, fillColor: "#ffffff" };
+const PARCEL_STYLE_HOVER       = { color: "#B8233A", weight: 2, fillOpacity: 0.06,  fillColor: "#ffffff" };
+const PARCEL_STYLE_CLICK       = { color: "#B8233A", weight: 2, fillOpacity: 0.001, fillColor: "#ffffff" };
 const PARCEL_STYLE_FOCUS       = { color: "#D99A3E", weight: 3, fillOpacity: 0.10,  fillColor: "#D99A3E" };
 const PARCEL_STYLE_FOCUS_HOVER = { color: "#D99A3E", weight: 4, fillOpacity: 0.18,  fillColor: "#D99A3E" };
 
@@ -2461,8 +2463,8 @@ function openRentalRequestModal(pid, name) {
     <div style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.2);font-family:var(--font-body);">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
         <div>
-          <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Förfrågan om uthyrning</div>
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);">${escapeHtmlBasic(name)}</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Förfrågan om uthyrning</div>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">${escapeHtmlBasic(name)}</div>
         </div>
         <button onclick="document.getElementById('rental-modal-overlay').remove()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
       </div>
@@ -2549,8 +2551,8 @@ function openInterestModal(feature, pid, name, opts = {}) {
     <div style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.2);font-family:var(--font-body);">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;">
         <div>
-          <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">${escapeHtmlBasic(opts.rubrik || "Visa intresse")}</div>
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);">${name}</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">${escapeHtmlBasic(opts.rubrik || "Visa intresse")}</div>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">${name}</div>
         </div>
         <button onclick="closeInterestModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
       </div>
@@ -2562,7 +2564,7 @@ function openInterestModal(feature, pid, name, opts = {}) {
       </div>
 
       <div style="margin-bottom:16px;">
-        <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Meddelande till ägaren <span style="font-weight:400;text-transform:none;letter-spacing:0;">(valfritt)</span></label>
+        <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Meddelande till ägaren <span style="font-weight:400;text-transform:none;letter-spacing:0;">(valfritt)</span></label>
         <textarea id="interestMessage" style="width:100%;border:0.5px solid rgba(17,24,39,.12);border-radius:9px;padding:11px 13px;font-size:13px;font-family:var(--font-body);color:var(--ink);outline:none;min-height:100px;resize:vertical;line-height:1.6;background:#fff;" placeholder="Ex: Jag är intresserad av att köpa denna fastighet om ni någonsin funderar på att sälja. Hör gärna av er!">${escapeHtmlBasic(opts.meddelande || "")}</textarea>
         ${harAnvandarnamn() || !loadSession()?.email ? "" : `<div class="profil-falt" id="interestProfil">
           <div class="profil-falt-rubrik">Välj ett användarnamn — det är det ägaren ser när du skriver</div>
@@ -2573,7 +2575,7 @@ function openInterestModal(feature, pid, name, opts = {}) {
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <button id="sendInterestBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <button id="sendInterestBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
           <i class="ti ti-star" aria-hidden="true"></i> ${opts.vidSkick ? "Skicka frågan" : "Skicka intresse"}
         </button>
         <button onclick="sendInterestWithoutMessage('${pid}', '${name}')" style="width:100%;padding:11px;border-radius:11px;border:0.5px solid rgba(17,24,39,.12);background:transparent;color:var(--ink-soft);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
@@ -2775,8 +2777,8 @@ function openPostcardModal(pid, name, afterInterest = false) {
     <div style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:460px;box-shadow:0 24px 64px rgba(0,0,0,.2);font-family:var(--font-body);margin:auto;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
         <div>
-          <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Uppmärksamma ägaren</div>
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);">${name}</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Uppmärksamma ägaren</div>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">${name}</div>
         </div>
         <button onclick="closePostcardModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
       </div>
@@ -2784,7 +2786,7 @@ function openPostcardModal(pid, name, afterInterest = false) {
       ${afterInterest ? `
         <div style="display:flex;gap:9px;align-items:flex-start;background:#F0FDF4;border:0.5px solid rgba(22,163,74,.25);border-radius:11px;padding:11px 13px;margin-bottom:16px;">
           <i class="ti ti-check" style="font-size:15px;color:#16a34a;flex-shrink:0;margin-top:1px;" aria-hidden="true"></i>
-          <div style="font-size:12px;color:#15803d;font-weight:600;line-height:1.5;">
+          <div style="font-size:12px;color:#15803d;font-weight:500;line-height:1.5;">
             Ditt intresse är sparat på fastigheten.
           </div>
         </div>
@@ -2821,11 +2823,11 @@ function openPostcardModal(pid, name, afterInterest = false) {
 
       <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:0.5px solid rgba(17,24,39,.10);margin-bottom:14px;">
         <span style="font-size:13px;color:var(--ink-soft);">Tryck, porto och hantering</span>
-        <span style="font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;">${POSTCARD_PRICE_SEK} kr</span>
+        <span style="font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.02em;">${POSTCARD_PRICE_SEK} kr</span>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:9px;">
-        <button id="confirmPostcardBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:not-allowed;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.5;" disabled>
+        <button id="confirmPostcardBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:not-allowed;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.5;" disabled>
           <i class="ti ti-send" aria-hidden="true"></i> Skicka vykortet
         </button>
         <button onclick="closePostcardModal()" style="width:100%;padding:11px;border-radius:11px;border:0.5px solid rgba(17,24,39,.12);background:transparent;color:var(--ink-soft);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
@@ -2897,9 +2899,9 @@ function startDrawSubdivision(feature) {
         allowIntersection: false,
         showArea: false, // leaflet-draw 1.0.4: showArea:true kraschar rektangelritning (readableArea)
         shapeOptions: {
-          color: '#E3132C',
+          color: '#B8233A',
           weight: 2,
-          fillColor: '#E3132C',
+          fillColor: '#B8233A',
           fillOpacity: 0.15,
         },
         guideLayers: [],
@@ -2907,9 +2909,9 @@ function startDrawSubdivision(feature) {
       },
       rectangle: {
         shapeOptions: {
-          color: '#E3132C',
+          color: '#B8233A',
           weight: 2,
-          fillColor: '#E3132C',
+          fillColor: '#B8233A',
           fillOpacity: 0.15,
         },
       },
@@ -3000,7 +3002,7 @@ function showSubdivisionConfirm(layer) {
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div>
-          <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);display:block;margin-bottom:5px;">Meddelande (valfritt)</label>
+          <label style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);display:block;margin-bottom:5px;">Meddelande (valfritt)</label>
           <textarea id="subdivisionMsg" class="input" placeholder="Berätta lite om ditt intresse..." style="min-height:70px;font-size:13px;"></textarea>
         </div>
         <button id="sendSubdivisionBtn" class="btn-primary" style="width:100%;justify-content:center;">
@@ -3053,7 +3055,7 @@ function sendSubdivisionInterest(feature, layer, message) {
         <div style="width:48px;height:48px;border-radius:50%;background:#F0FDF4;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
           <i class="ti ti-check" style="font-size:24px;color:#16a34a;"></i>
         </div>
-        <div style="font-size:16px;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px;">Intresse sparat</div>
+        <div style="font-size:16px;font-weight:500;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px;">Intresse sparat</div>
         <div style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
           Området du ritat på <strong>${name}</strong> är sparat hos dig. Ägaren ser det inte ännu. Vill du nå ägaren nu, markera intresse och skriv ett meddelande.
         </div>
@@ -3309,7 +3311,7 @@ function openTypePicker(pid, name) {
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(20,20,20,.5);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;";
   overlay.innerHTML = `
     <div style="background:#fff;border-radius:18px;padding:24px;width:100%;max-width:380px;font-family:var(--font-body);box-shadow:0 24px 64px rgba(0,0,0,.2);">
-      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:5px;">Vad är det här för fastighet?</div>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:5px;">Vad är det här för fastighet?</div>
       <div style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:16px;">
         Vi gissar utifrån öppna kartdata, och ibland blir det fel. Känner du till ${name} får du gärna rätta oss.
       </div>
@@ -4005,7 +4007,7 @@ function _renderParcelPanelInner(feature) {
          ${typValue}${uncertain ? '<i class="ti ti-help-circle" title="Uppskattad utifrån kartdata" style="font-size:13px;color:var(--ink-muted);"></i>' : ''}
        </strong>`
     : `<button onclick="openTypePicker('${pid.replace(/'/g, "\\'")}','${escName}')"
-         style="background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--green-600);text-decoration:underline;">
+         style="background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--green-600);text-decoration:underline;">
          Okänd — hjälp oss?
        </button>`;
 
@@ -4109,7 +4111,7 @@ function _renderParcelPanelInner(feature) {
   const hasActivity = likes > 0 || interests > 0;
   const teaserHtml = (!isClaimed && hasActivity) ? `
     <div style="margin-bottom:12px;padding:12px 14px;background:var(--accent-soft);border:0.5px solid rgba(227,19,44,.25);border-radius:11px;">
-      <div style="font-size:13px;font-weight:600;color:var(--accent);line-height:1.5;">
+      <div style="font-size:13px;font-weight:500;color:var(--accent);line-height:1.5;">
         <i class="ti ti-flame" style="font-size:14px;" aria-hidden="true"></i>
         ${isMulti
           ? `${interests > 0 ? interests + " vill bo i det här huset" : likes + " har gillat den här fastigheten"}`
@@ -4121,7 +4123,7 @@ function _renderParcelPanelInner(feature) {
          : isMulti ? "Äger du fastigheten? Claima den och följ intresset på Min sida."
          : "Är det din? Claima den och följ intresset på Min sida."}
       </div>
-      <button id="teaserClaimBtn" style="margin-top:9px;width:100%;padding:8px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body);">
+      <button id="teaserClaimBtn" style="margin-top:9px;width:100%;padding:8px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body);">
         Claima fastigheten
       </button>
     </div>
@@ -4135,13 +4137,13 @@ function _renderParcelPanelInner(feature) {
       <div style="margin-top:8px;padding:11px 13px;background:#F0FDF4;border:0.5px solid rgba(22,163,74,.25);border-radius:11px;display:flex;gap:9px;align-items:flex-start;">
         <i class="ti ti-mail-check" style="font-size:16px;color:#16a34a;flex-shrink:0;margin-top:1px;" aria-hidden="true"></i>
         <div>
-          <div style="font-size:12px;font-weight:600;color:#15803d;">Vykort skickat till ägaren</div>
+          <div style="font-size:12px;font-weight:500;color:#15803d;">Vykort skickat till ägaren</div>
           <div style="font-size:11px;color:#4b5563;margin-top:2px;line-height:1.5;">Vi meddelar dig om ägaren claimar fastigheten.</div>
         </div>
       </div>
     ` : `
       <div style="margin-top:10px;padding:12px 13px;background:var(--honey-soft);border:0.5px solid rgba(194,98,42,.30);border-radius:11px;">
-        <div style="font-size:12px;font-weight:600;color:var(--accent-text);line-height:1.5;">
+        <div style="font-size:12px;font-weight:500;color:var(--accent-text);line-height:1.5;">
           <i class="ti ti-alert-circle" style="font-size:13px;" aria-hidden="true"></i>
           Ägaren vet inte om ditt intresse ännu
         </div>
@@ -4150,7 +4152,7 @@ function _renderParcelPanelInner(feature) {
             ? "Fastigheten är inte claimad på ifound. Vi kan skicka ett vykort hem till ägaren och berätta att du finns."
             : "Fastigheten är inte claimad på ifound. Ditt intresse ligger kvar och syns för ägaren om hen går med."}
         </div>
-        ${VYKORT_PA ? `<button id="postcardBtn" style="margin-top:9px;width:100%;padding:9px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:6px;">
+        ${VYKORT_PA ? `<button id="postcardBtn" style="margin-top:9px;width:100%;padding:9px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:6px;">
           <i class="ti ti-mail-fast" style="font-size:14px;" aria-hidden="true"></i> Uppmärksamma fastighetsägaren
         </button>` : ""}
       </div>
@@ -4167,8 +4169,8 @@ function _renderParcelPanelInner(feature) {
         <img src="${headerImg}" style="width:100%;height:100%;object-fit:cover;display:block;" />
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 58%);"></div>
         <div style="position:absolute;bottom:10px;left:14px;">
-          <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.08em;">${myPhoto ? "Din bild" : panelImg ? "Ägarens bild" : formLabel}</div>
-          <div style="font-size:16px;font-weight:700;color:#fff;letter-spacing:-.03em;">${name}</div>
+          <div style="font-size:10px;font-weight:500;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.08em;">${myPhoto ? "Din bild" : panelImg ? "Ägarens bild" : formLabel}</div>
+          <div style="font-size:16px;font-weight:500;color:#fff;letter-spacing:-.02em;">${name}</div>
         </div>
         ${myPhoto ? `<button onclick="removeMyPhoto('${String(pid).replace(/'/g, "\\'")}'); if(window._currentPanelFeature) renderParcelPanel(window._currentPanelFeature);" title="Ta bort din bild" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);"><i class="ti ti-trash"></i></button>` : ""}
       </div>
@@ -4185,10 +4187,10 @@ function _renderParcelPanelInner(feature) {
     ${ag && !isOwner ? `
     <div style="margin:10px 0 4px;padding:12px 14px;background:var(--surface-2);border:none;border-radius:16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green-800);">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--green-800);">
           <i class="ti ti-home-check" style="font-size:16px;"></i> Ägaren finns på ifound
         </div>
-        ${ag.hemstatus === "sale" ? `<span style="font-size:11px;font-weight:600;background:var(--green-600);color:#fff;border-radius:999px;padding:3px 10px;">Till salu</span>` : ""}
+        ${ag.hemstatus === "sale" ? `<span style="font-size:11px;font-weight:500;background:var(--green-600);color:#fff;border-radius:999px;padding:3px 10px;">Till salu</span>` : ""}
       </div>
       <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5;">Ägaren ser när någon gillar eller visar intresse för huset.</div>
       ${bo ? "" : `<button id="besokHusBtn" class="btn-primary" style="width:100%;margin-top:10px;"><i class="ti ti-home" aria-hidden="true"></i> Besök husets sida</button>`}
@@ -4395,7 +4397,7 @@ function switchTab(tab) {
   const fLogin = document.getElementById('loginForm');
   const fReg   = document.getElementById('regForm');
   if (!tLogin || !tReg || !fLogin || !fReg) return;
-  const activeStyle  = 'flex:1;padding:9px;border-radius:8px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08);';
+  const activeStyle  = 'flex:1;padding:9px;border-radius:8px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08);';
   const passiveStyle = 'flex:1;padding:9px;border-radius:8px;border:none;background:transparent;color:var(--ink-soft);font-size:13px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;';
   tLogin.style.cssText = isLogin  ? activeStyle : passiveStyle;
   tReg.style.cssText   = !isLogin ? activeStyle : passiveStyle;
@@ -4415,14 +4417,14 @@ function openAuthModal(tab = 'login', regText = null) {
     <div class="auth-card" style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:400px;box-shadow:0 24px 64px rgba(0,0,0,.2);font-family:var(--font-body);">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <svg width="16" height="20" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-          <span style="font-size:17px;font-weight:700;letter-spacing:-.04em;color:var(--ink);">i<em style="font-style:normal;color:var(--accent);">found</em></span>
+          <svg width="16" height="20" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
+          <span style="font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">i<em style="font-style:normal;color:var(--accent);">found</em></span>
         </div>
         <button onclick="closeAuthModal()" style="width:30px;height:30px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;">✕</button>
       </div>
 
       <div style="display:flex;background:rgba(17,24,39,.06);border-radius:10px;padding:3px;margin-bottom:20px;">
-        <button id="tabLogin" onclick="switchTab('login')" style="flex:1;padding:9px;border-radius:8px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08);">Logga in</button>
+        <button id="tabLogin" onclick="switchTab('login')" style="flex:1;padding:9px;border-radius:8px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08);">Logga in</button>
         <button id="tabReg"   onclick="switchTab('reg')"   style="flex:1;padding:9px;border-radius:8px;border:none;background:transparent;color:var(--ink-soft);font-size:13px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;">Skapa konto</button>
       </div>
 
@@ -4430,8 +4432,8 @@ function openAuthModal(tab = 'login', regText = null) {
         <div style="background:#F0FDF4;border-radius:10px;padding:10px 14px;font-size:12px;color:#166534;line-height:1.5;">
           <strong>Logga in för att:</strong> spara gillar, skicka intresse, claima din fastighet.
         </div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="loginEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="loginPass" class="input" type="password" placeholder="••••••••" autocomplete="current-password" style="width:100%;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="loginEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="loginPass" class="input" type="password" placeholder="••••••••" autocomplete="current-password" style="width:100%;" /></div>
         <div id="loginFel" class="auth-fel" role="alert" hidden></div>
         <button id="loginBtn" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">Logga in</button>
         <button id="glomtBtn" type="button" style="align-self:center;background:none;border:none;padding:2px;cursor:pointer;font-family:var(--font-body);font-size:12px;color:var(--green-600);text-decoration:underline;">Glömt lösenordet?</button>
@@ -4441,9 +4443,9 @@ function openAuthModal(tab = 'login', regText = null) {
         <div style="background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:#7F1D1D;line-height:1.5;">
           ${regText || "Gratis konto — spara dina favoriter och visa intresse för fastigheter."}
         </div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;" for="regAnvandarnamn">Användarnamn</label>${anvandarnamnFaltHtml("reg")}</div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="regEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
-        <div><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="regPass" class="input" type="password" placeholder="Minst 8 tecken" autocomplete="new-password" style="width:100%;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;" for="regAnvandarnamn">Användarnamn</label>${anvandarnamnFaltHtml("reg")}</div>
+        <div><label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">E-post</label><input id="regEmail" class="input" type="email" placeholder="din@epost.se" style="width:100%;" /></div>
+        <div><label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;">Lösenord</label><input id="regPass" class="input" type="password" placeholder="Minst 8 tecken" autocomplete="new-password" style="width:100%;" /></div>
         <div id="regFel" class="auth-fel" role="alert" hidden></div>
         <button id="regBtn" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">Skapa gratis konto</button>
       </div>
@@ -4580,7 +4582,7 @@ function enkelAuthRuta(innehall) {
   return overlay;
 }
 
-const AUTH_ETIKETT = 'display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;';
+const AUTH_ETIKETT = 'display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-bottom:5px;';
 
 // Glömt lösenordet: servern mejlar en länk som leder tillbaka hit.
 function openGlomtLosenord(epost = "") {
@@ -4671,7 +4673,7 @@ async function showAreaSearch(query) {
       <button onclick="closeAreaSearch()" style="display:flex;align-items:center;gap:7px;background:transparent;border:none;font-size:13px;color:#666;cursor:pointer;font-family:var(--font-body);">
         <i class="ti ti-arrow-left" aria-hidden="true"></i> Tillbaka
       </button>
-      <div style="font-size:14px;font-weight:600;color:var(--green-900);" id="areaTitle">Söker efter "${query}"...</div>
+      <div style="font-size:14px;font-weight:500;color:var(--green-900);" id="areaTitle">Söker efter "${query}"...</div>
       <div style="width:80px;"></div>
     </div>
     <div style="flex:1;display:grid;grid-template-columns:1fr 340px;overflow:hidden;">
@@ -4685,7 +4687,7 @@ async function showAreaSearch(query) {
       <!-- Results side -->
       <div style="border-left:1px solid #EBEBEB;overflow-y:auto;background:#fff;">
         <div style="padding:16px 16px 8px;">
-          <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;margin-bottom:12px;">Fastigheter i området</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#999;margin-bottom:12px;">Fastigheter i området</div>
           <div id="areaResults" style="display:flex;flex-direction:column;gap:10px;">
             <div style="text-align:center;padding:40px 16px;color:#BBB;font-size:13px;">Söker...</div>
           </div>
@@ -4743,9 +4745,9 @@ async function showAreaSearch(query) {
     if (place.geojson) {
       L.geoJSON(place.geojson, {
         style: {
-          color: '#E3132C',
+          color: '#B8233A',
           weight: 2.5,
-          fillColor: '#E3132C',
+          fillColor: '#B8233A',
           fillOpacity: 0.08,
           dashArray: '6,4',
         }
@@ -4753,9 +4755,9 @@ async function showAreaSearch(query) {
     } else {
       // Fallback: draw bbox rectangle
       L.rectangle(bounds, {
-        color: '#E3132C',
+        color: '#B8233A',
         weight: 2,
-        fillColor: '#E3132C',
+        fillColor: '#B8233A',
         fillOpacity: 0.06,
         dashArray: '6,4',
       }).addTo(areaMap);
@@ -4793,7 +4795,7 @@ async function showAreaSearch(query) {
                 currentView = 'map';
                 render();
               });
-              layer.on('mouseover', () => layer.setStyle({ color:'#E3132C', weight:2, fillOpacity:0.08 }));
+              layer.on('mouseover', () => layer.setStyle({ color:'#B8233A', weight:2, fillOpacity:0.08 }));
               layer.on('mouseout', () => layer.setStyle({ color:'rgba(255,255,255,0.7)', weight:1, fillOpacity:0.01 }));
             }
           }).addTo(areaMap);
@@ -4823,14 +4825,14 @@ async function showAreaSearch(query) {
               <div onclick="closeAreaSearch();currentView='feed';render();" style="display:flex;gap:10px;align-items:center;cursor:pointer;padding:10px;border-radius:10px;border:0.5px solid #EBEBEB;background:#FAFAF8;">
                 <img src="${p.img}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;" />
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:13px;font-weight:600;color:var(--green-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+                  <div style="font-size:13px;font-weight:500;color:var(--green-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
                   <div style="font-size:11px;color:#999;margin-top:2px;">${p.meta}</div>
                   <div style="font-size:11px;color:#999;margin-top:4px;">♡ ${p.likes}</div>
                 </div>
                 <i class="ti ti-chevron-right" style="font-size:14px;color:#DDD;" aria-hidden="true"></i>
               </div>
             `).join('')}
-            <button onclick="closeAreaSearch();currentView='feed';render();" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #E3132C;background:transparent;color:var(--accent);font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;margin-top:4px;">
+            <button onclick="closeAreaSearch();currentView='feed';render();" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #B8233A;background:transparent;color:var(--accent);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;margin-top:4px;">
               Se alla fastigheter i ${name}
             </button>
           `;
@@ -4845,7 +4847,7 @@ async function showAreaSearch(query) {
       if (resultsEl) {
         resultsEl.innerHTML = `
           <div style="font-size:12px;color:#999;margin-bottom:12px;">Öppna kartan för att se alla tomter</div>
-          <button onclick="closeAreaSearch();currentView='map';render();" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #E3132C;background:transparent;color:var(--accent);font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;">
+          <button onclick="closeAreaSearch();currentView='map';render();" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #B8233A;background:transparent;color:var(--accent);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
             Visa ${name} på kartan
           </button>
         `;
@@ -4872,7 +4874,7 @@ function landingLike(btn) {
     return;
   }
   const isLiked = btn.style.color === 'rgb(194, 98, 42)';
-  btn.style.color = isLiked ? '#9CA3AF' : '#E3132C';
+  btn.style.color = isLiked ? '#9CA3AF' : '#B8233A';
   btn.textContent = isLiked ? '♡' : '♥';
   toast(isLiked ? 'Gillning borttagen' : 'Gillad!');
 }
@@ -4967,7 +4969,7 @@ function renderWelcome() {
       <nav class="dashboard-nav">
         <div class="nav-left">
           <div class="logo" style="cursor:default;">
-            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${user?.name || ""}!</div>` : ''}
@@ -5152,21 +5154,21 @@ function renderWelcome() {
       <!-- Topplistor -->
       <div style="max-width:900px;margin:0 auto;padding:0 20px 36px;">
         <div style="text-align:center;margin-bottom:22px;">
-          <div style="font-size:15px;font-weight:600;letter-spacing:-.03em;color:var(--ink);">Husen folk fastnar för just nu</div>
+          <div style="font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">Husen folk fastnar för just nu</div>
           <div style="font-size:13px;color:var(--ink-muted);margin-top:3px;">Riktiga fastigheter — och intresset de fått den senaste tiden.</div>
         </div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--ink);">Mest gillade</div>
-          <button onclick="currentView='feed';render();" style="font-size:12px;font-weight:600;color:var(--accent);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:3px;">Alla <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></button>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">Mest gillade</div>
+          <button onclick="currentView='feed';render();" style="font-size:12px;font-weight:500;color:var(--accent);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:3px;">Alla <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></button>
         </div>
         <div class="tops-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;">
           ${TOPS.map(c=>`
             <div onclick="currentView='feed';render();" style="border-radius:12px;overflow:hidden;position:relative;cursor:pointer;height:130px;">
               <img src="${c.img}" style="width:100%;height:100%;object-fit:cover;" alt="${c.name}" loading="lazy" />
               <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);"></div>
-              <div style="position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;">${c.n}</div>
+              <div style="position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;">${c.n}</div>
               <div style="position:absolute;bottom:0;left:0;right:0;padding:10px;">
-                <div style="font-size:12px;font-weight:600;color:#fff;">${c.name}</div>
+                <div style="font-size:12px;font-weight:500;color:#fff;">${c.name}</div>
                 <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:1px;">${c.meta}</div>
               </div>
             </div>
@@ -5175,23 +5177,23 @@ function renderWelcome() {
 
         <!-- Masonry grid -->
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;">
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--ink);">Utforska fastigheter</div>
-          <button onclick="currentView='feed';render();" style="font-size:12px;font-weight:600;color:var(--accent);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:3px;">Se alla <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></button>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">Utforska fastigheter</div>
+          <button onclick="currentView='feed';render();" style="font-size:12px;font-weight:500;color:var(--accent);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:3px;">Se alla <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></button>
         </div>
         <div class="landing-masonry" style="columns:4;column-gap:10px;margin-bottom:36px;">
           ${PINS.map(p=>`
             <div onclick="currentView='feed';render();" style="break-inside:avoid;margin-bottom:10px;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff;border:0.5px solid rgba(17,24,39,.07);position:relative;">
               <div style="position:relative;">
                 <img src="${p.img}" style="width:100%;height:${p.h}px;object-fit:cover;display:block;" alt="${p.name}" loading="lazy" />
-                ${p.badge ? `<div style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(227,19,44,.88);color:#fff;">${p.badgeTxt}</div>` : ''}
+                ${p.badge ? `<div style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:500;padding:3px 8px;border-radius:999px;background:rgba(227,19,44,.88);color:#fff;">${p.badgeTxt}</div>` : ''}
                 <button onclick="event.stopPropagation();landingLike(this)" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:none;cursor:pointer;font-size:14px;color:var(--ink-muted);">♡</button>
               </div>
               <div style="padding:9px 11px 11px;">
-                <div style="font-size:12px;font-weight:600;color:var(--ink);">${p.name}</div>
+                <div style="font-size:12px;font-weight:500;color:var(--ink);">${p.name}</div>
                 <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${p.meta}</div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px;color:var(--ink-muted);">
                   <span>♡ ${p.likes}</span>
-                  ${p.interested ? `<span style="font-size:10px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:999px;">${p.interested} intresserade</span>` : ''}
+                  ${p.interested ? `<span style="font-size:10px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:999px;">${p.interested} intresserade</span>` : ''}
                 </div>
               </div>
             </div>
@@ -5206,8 +5208,8 @@ function renderWelcome() {
             {num:"03", title:"Ägaren bestämmer", desc:"Fastighetsägaren ser ditt intresse och väljer om de vill svara, visa upp sin bostad eller sätta ett pris."},
           ].map(s=>`
             <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;">
-              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:10px;">${s.num}</div>
-              <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">${s.title}</div>
+              <div style="font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.08em;margin-bottom:10px;">${s.num}</div>
+              <div style="font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;">${s.title}</div>
               <div style="font-size:12px;color:var(--ink-soft);line-height:1.6;">${s.desc}</div>
             </div>
           `).join('')}
@@ -5216,12 +5218,12 @@ function renderWelcome() {
         <!-- CTA -->
         <div class="welcome-cta">
           <div>
-            <div style="font-size:18px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-bottom:4px;">Är det ditt hus? Gå med.</div>
+            <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:#fff;margin-bottom:4px;">Är det ditt hus? Gå med.</div>
             <div style="font-size:13px;color:rgba(255,255,255,.5);">Se vem som är intresserad av din fastighet — gratis.</div>
           </div>
           <div class="welcome-cta-btns">
-            <button onclick="${!loadSession()?.email ? "openAuthModal('reg')" : loadState().ownerParcelId ? "navigate('dashboard')" : "openClaimModal()"}" style="padding:11px 20px;border-radius:10px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">${loadSession()?.email && loadState().ownerParcelId ? "Se din fastighet" : "Claima din fastighet"}</button>
-            ${MAKLARDEMO_PA ? `<button onclick="navigate('brokerWelcome')" style="padding:11px 20px;border-radius:10px;border:0.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">För mäklare</button>` : ""}
+            <button onclick="${!loadSession()?.email ? "openAuthModal('reg')" : loadState().ownerParcelId ? "navigate('dashboard')" : "openClaimModal()"}" style="padding:11px 20px;border-radius:10px;border:none;background:#fff;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">${loadSession()?.email && loadState().ownerParcelId ? "Se din fastighet" : "Claima din fastighet"}</button>
+            ${MAKLARDEMO_PA ? `<button onclick="navigate('brokerWelcome')" style="padding:11px 20px;border-radius:10px;border:0.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">För mäklare</button>` : ""}
           </div>
         </div>
       </div>
@@ -5392,7 +5394,7 @@ function renderBuildNew() {
         <div class="nav-left">
           <button class="tillbaka-knapp" onclick="tillbaka()" aria-label="Tillbaka"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
-            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${user?.name || ""}!</div>` : ''}
@@ -5576,7 +5578,7 @@ function renderSaved() {
       <nav class="dashboard-nav">
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
-            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="17" height="21" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
         </div>
@@ -5702,7 +5704,7 @@ function renderFeed() {
       <nav class="dashboard-nav">
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
-            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
         </div>
@@ -5735,7 +5737,7 @@ function renderFeed() {
                 <i class="ti ${s.icon}" style="font-size:14px;color:var(--accent);"></i>
               </div>
               <div>
-                <div style="font-size:11px;font-weight:600;color:#fff;">${s.label}</div>
+                <div style="font-size:11px;font-weight:500;color:#fff;">${s.label}</div>
                 <div style="font-size:10px;color:rgba(255,255,255,.4);">${s.desc}</div>
               </div>
             </div>
@@ -5751,7 +5753,7 @@ function renderFeed() {
           <input id="feedSearch" placeholder="Sök område eller gata..." style="flex:1;border:none;background:transparent;font-size:13px;font-family:var(--font-body);color:var(--ink);outline:none;" />
           <div id="searchDropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:0.5px solid rgba(17,24,39,.10);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.10);z-index:100;overflow:hidden;"></div>
         </div>
-        <button id="nearMeBtn" style="display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap;">
+        <button id="nearMeBtn" style="display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:500;font-family:var(--font-body);cursor:pointer;white-space:nowrap;">
           <i class="ti ti-current-location" style="font-size:15px;"></i> Nära mig
         </button>
       </div>
@@ -5768,7 +5770,7 @@ function renderFeed() {
 
       ${typeFilter ? `
         <div style="padding:8px 12px 0;">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:6px 8px 6px 12px;border-radius:999px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:6px 8px 6px 12px;border-radius:999px;">
             Typ: ${typeFilter}
             <button onclick="clearFeedTypeFilter()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
           </span>
@@ -5882,7 +5884,7 @@ function renderPropertyView() {
         <img src="${prop.img}" alt="${prop.name}" style="width:100%;height:100%;object-fit:cover;display:block;" />
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 50%);"></div>
         <div style="position:absolute;bottom:20px;left:20px;right:20px;">
-          <div style="font-size:26px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:8px;line-height:1.1;">${prop.name}</div>
+          <div style="font-size:26px;font-weight:500;letter-spacing:-.02em;color:#fff;margin-top:8px;line-height:1.1;">${prop.name}</div>
           <div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:4px;">${prop.meta}</div>
         </div>
       </div>
@@ -5891,13 +5893,13 @@ function renderPropertyView() {
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;">
           ${[{n:prop.likes,l:"Gillar"},{n:prop.interested,l:"Intresserade"},{n:Math.floor(prop.likes*3.2),l:"Visningar"}].map(s=>`
             <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:12px;padding:16px;text-align:center;">
-              <div style="font-size:24px;font-weight:700;color:var(--ink);">${s.n}</div>
+              <div style="font-size:24px;font-weight:500;color:var(--ink);">${s.n}</div>
               <div style="font-size:11px;color:var(--ink-muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;">${s.l}</div>
             </div>
           `).join('')}
         </div>
 
-        ${prop.price ? `<div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;margin-bottom:16px;"><div style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Pris</div><div style="font-size:28px;font-weight:700;color:var(--ink);">${prop.price}</div></div>` : ''}
+        ${prop.price ? `<div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;margin-bottom:16px;"><div style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Pris</div><div style="font-size:28px;font-weight:500;color:var(--ink);">${prop.price}</div></div>` : ''}
 
         <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;margin-bottom:16px;">
           <div style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;">Om fastigheten</div>
@@ -5906,13 +5908,13 @@ function renderPropertyView() {
 
         <!-- Similar listings -->
         <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;padding:20px;margin-bottom:16px;">
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px;">Liknande objekt i området</div>
+          <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:14px;">Liknande objekt i området</div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${PROP_DATA.filter(p=>p.id!==prop.id).slice(0,3).map(p=>`
               <div onclick="navigateProp(${p.id})" style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px;border-radius:10px;border:0.5px solid rgba(17,24,39,.07);">
                 <img src="${p.img}" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" />
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:13px;font-weight:600;color:var(--ink);">${p.name}</div>
+                  <div style="font-size:13px;font-weight:500;color:var(--ink);">${p.name}</div>
                   <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${p.meta}</div>
                 </div>
                 <i class="ti ti-chevron-right" style="font-size:16px;color:#D1D5DB;"></i>
@@ -5923,10 +5925,10 @@ function renderPropertyView() {
       </div>
 
       <div style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:0.5px solid rgba(17,24,39,.08);padding:12px 16px;display:flex;gap:10px;z-index:50;">
-        <button id="propLikeBtn" onclick="propToggleLike(${prop.id})" style="flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;border:1.5px solid ${iLiked?'#2563eb':'rgba(17,24,39,.12)'};background:${iLiked?'#EFF6FF':'#fff'};color:${iLiked?'#2563eb':'#111827'};display:flex;align-items:center;justify-content:center;gap:8px;">
+        <button id="propLikeBtn" onclick="propToggleLike(${prop.id})" style="flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;border:1.5px solid ${iLiked?'#2563eb':'rgba(17,24,39,.12)'};background:${iLiked?'#EFF6FF':'#fff'};color:${iLiked?'#2563eb':'#111827'};display:flex;align-items:center;justify-content:center;gap:8px;">
           <i class="ti ti-thumb-up"></i> ${iLiked ? 'Gillad' : 'Gilla'}
         </button>
-        <button id="propInterestBtn" onclick="propToggleInterest(${prop.id})" style="flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;border:1.5px solid ${iInterested?'#E3132C':'rgba(17,24,39,.12)'};background:${iInterested?'#FDECEA':'#fff'};color:${iInterested?'#E3132C':'#111827'};display:flex;align-items:center;justify-content:center;gap:8px;">
+        <button id="propInterestBtn" onclick="propToggleInterest(${prop.id})" style="flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;border:1.5px solid ${iInterested?'#B8233A':'rgba(17,24,39,.12)'};background:${iInterested?'#FDECEA':'#fff'};color:${iInterested?'#B8233A':'#111827'};display:flex;align-items:center;justify-content:center;gap:8px;">
           <i class="ti ti-star"></i> ${iInterested ? 'Intresserad' : 'Visa intresse'}
         </button>
       </div>
@@ -6051,14 +6053,14 @@ function renderDashboard() {
   const forslagText   = bostadKlar && !homeProfile.title && !homeProfile.description ? lokal.description : "";
   const lokalaBilder  = bostadKlar && !images.length ? lokal.images.slice(0, BOSTAD_MAX_BILDER) : [];
 
-  const houseSvg = `<svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="280" fill="#1a2533"/><rect y="180" width="960" height="100" fill="#2a1a08"/><circle cx="840" cy="50" r="24" fill="#f5e6c8" opacity=".16"/><circle cx="840" cy="50" r="17" fill="#f5e6c8" opacity=".20"/><circle cx="75" cy="35" r="1.1" fill="white" opacity=".55"/><circle cx="200" cy="20" r="1" fill="white" opacity=".5"/><circle cx="360" cy="48" r="1.2" fill="white" opacity=".6"/><circle cx="520" cy="16" r="1" fill="white" opacity=".4"/><circle cx="650" cy="40" r="1.1" fill="white" opacity=".55"/><circle cx="770" cy="26" r="1" fill="white" opacity=".45"/><polygon points="18,182 48,105 78,182" fill="#0d1a0d"/><polygon points="42,182 74,112 106,182" fill="#101f10"/><polygon points="855,182 885,103 915,182" fill="#0d1a0d"/><polygon points="880,182 912,110 944,182" fill="#101f10"/><rect x="345" y="128" width="270" height="148" rx="2" fill="#2C1A0E"/><polygon points="320,133 480,55 640,133" fill="#1a0f06"/><rect x="560" y="64" width="24" height="44" rx="2" fill="#1a0f06"/><rect x="370" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="371" y="151" width="48" height="38" rx="2" fill="#E3132C" opacity=".22"/><line x1="395" y1="151" x2="395" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="371" y1="170" x2="419" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="437" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="438" y="151" width="48" height="38" rx="2" fill="#e8a060" opacity=".26"/><line x1="462" y1="151" x2="462" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="438" y1="170" x2="486" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="504" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="505" y="151" width="48" height="38" rx="2" fill="#E3132C" opacity=".16"/><line x1="529" y1="151" x2="529" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="505" y1="170" x2="553" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="430" y="190" width="40" height="86" rx="2" fill="#1a0f06"/><rect x="431" y="191" width="38" height="84" rx="1.5" fill="#E3132C" opacity=".13"/></svg>`;
+  const houseSvg = `<svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="280" fill="#1a2533"/><rect y="180" width="960" height="100" fill="#2a1a08"/><circle cx="840" cy="50" r="24" fill="#f5e6c8" opacity=".16"/><circle cx="840" cy="50" r="17" fill="#f5e6c8" opacity=".20"/><circle cx="75" cy="35" r="1.1" fill="white" opacity=".55"/><circle cx="200" cy="20" r="1" fill="white" opacity=".5"/><circle cx="360" cy="48" r="1.2" fill="white" opacity=".6"/><circle cx="520" cy="16" r="1" fill="white" opacity=".4"/><circle cx="650" cy="40" r="1.1" fill="white" opacity=".55"/><circle cx="770" cy="26" r="1" fill="white" opacity=".45"/><polygon points="18,182 48,105 78,182" fill="#0d1a0d"/><polygon points="42,182 74,112 106,182" fill="#101f10"/><polygon points="855,182 885,103 915,182" fill="#0d1a0d"/><polygon points="880,182 912,110 944,182" fill="#101f10"/><rect x="345" y="128" width="270" height="148" rx="2" fill="#2C1A0E"/><polygon points="320,133 480,55 640,133" fill="#1a0f06"/><rect x="560" y="64" width="24" height="44" rx="2" fill="#1a0f06"/><rect x="370" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="371" y="151" width="48" height="38" rx="2" fill="#B8233A" opacity=".22"/><line x1="395" y1="151" x2="395" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="371" y1="170" x2="419" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="437" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="438" y="151" width="48" height="38" rx="2" fill="#e8a060" opacity=".26"/><line x1="462" y1="151" x2="462" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="438" y1="170" x2="486" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="504" y="150" width="50" height="40" rx="3" fill="#3a2510"/><rect x="505" y="151" width="48" height="38" rx="2" fill="#B8233A" opacity=".16"/><line x1="529" y1="151" x2="529" y2="189" stroke="#2a1508" stroke-width="1.5"/><line x1="505" y1="170" x2="553" y2="170" stroke="#2a1508" stroke-width="1.5"/><rect x="430" y="190" width="40" height="86" rx="2" fill="#1a0f06"/><rect x="431" y="191" width="38" height="84" rx="1.5" fill="#B8233A" opacity=".13"/></svg>`;
 
   app.innerHTML = `
     <div class="dashboard-page">
       <nav class="dashboard-nav">
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
-            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           <div class="nav-greeting">Hej, ${user?.name || ""}!</div>
@@ -6153,7 +6155,7 @@ function renderDashboard() {
         <div class="hero-section">
           ${images.length ? `<img src="${images[0]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" alt="Bostad" />` : houseSvg}
           <div class="hero-overlay"></div>
-          ${bostadKlar && images.length < BOSTAD_MAX_BILDER ? `<button onclick="document.getElementById('homeImageInput').click()" style="position:absolute;top:14px;right:14px;z-index:3;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);">
+          ${bostadKlar && images.length < BOSTAD_MAX_BILDER ? `<button onclick="document.getElementById('homeImageInput').click()" style="position:absolute;top:14px;right:14px;z-index:3;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:7px 13px;font-size:12px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);">
             <i class="ti ti-camera"></i> Lägg till bild
           </button>` : ""}
           <div class="hero-content">
@@ -6166,9 +6168,9 @@ function renderDashboard() {
             <div class="hero-meta" id="hero-meta">${HOME_STATUS_META[homeStatus].desc}</div>
             <div class="hero-actions">
               ${ownerId ? `<button class="hero-btn primary" onclick="navigate('map')"><i class="ti ti-map-pin"></i> Visa i kartan</button>` : `<button class="hero-btn primary" onclick="openClaimModal()"><i class="ti ti-home-check"></i> Claima din fastighet</button>`}
-              ${!ownerId && claimStatus === 'rejected' ? `<span style="background:rgba(181,87,60,.25);border:1.5px solid rgba(181,87,60,.5);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;"><i class="ti ti-x" style="font-size:13px;"></i> Ansökan om ${escapeHtmlBasic(state.claimAvslagen || "fastigheten")} avslogs</span>` : ''}
-              ${ownerId && claimStatus === 'pending' ? `<span style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;"><i class="ti ti-clock" style="font-size:13px;"></i> Verifieras inom 24h</span>` : ''}
-              ${ownerId && claimStatus === 'verified' ? `<span style="background:rgba(22,163,74,.2);border:1.5px solid rgba(22,163,74,.4);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;"><i class="ti ti-check" style="font-size:13px;"></i> Godkänd ägare${(MITT_AGARSKAP?.niva || 0) >= 1 ? " · dokument kontrollerat" : ""}</span>` : ''}
+              ${!ownerId && claimStatus === 'rejected' ? `<span style="background:rgba(181,87,60,.25);border:1.5px solid rgba(181,87,60,.5);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:6px;"><i class="ti ti-x" style="font-size:13px;"></i> Ansökan om ${escapeHtmlBasic(state.claimAvslagen || "fastigheten")} avslogs</span>` : ''}
+              ${ownerId && claimStatus === 'pending' ? `<span style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:6px;"><i class="ti ti-clock" style="font-size:13px;"></i> Verifieras inom 24h</span>` : ''}
+              ${ownerId && claimStatus === 'verified' ? `<span style="background:rgba(22,163,74,.2);border:1.5px solid rgba(22,163,74,.4);color:#fff;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:6px;"><i class="ti ti-check" style="font-size:13px;"></i> Godkänd ägare${(MITT_AGARSKAP?.niva || 0) >= 1 ? " · dokument kontrollerat" : ""}</span>` : ''}
               ${ownerId ? `<button class="hero-btn" id="clearOwnerBtn"><i class="ti ti-switch-horizontal"></i> Byt fastighet</button>` : ""}
             </div>
           </div>
@@ -6643,7 +6645,7 @@ function renderMapView() {
       <nav class="dashboard-nav">
         <div class="nav-left">
           <div class="logo" onclick="navigate('welcome')" style="cursor:pointer;">
-            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
+            <svg width="18" height="23" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
             <span class="logo-ord"><span class="logo-text">i<em>found</em></span>${HOME_SIGNATUR}</span>
           </div>
           ${isLoggedIn ? `<div class="nav-greeting">Hej, ${getCurrentUser()?.name || ""}!</div>` : ''}
@@ -6754,7 +6756,7 @@ function renderMapView() {
         map.setView([lat, lng], 16);
         if (locateMarker) { try { locateMarker.remove(); } catch {} }
         locateMarker = L.circleMarker([lat, lng], {
-          radius: 10, weight: 3, color: "#E3132C", fillColor: "#E3132C", fillOpacity: 0.9
+          radius: 10, weight: 3, color: "#B8233A", fillColor: "#B8233A", fillOpacity: 0.9
         }).addTo(map);
         toast("Visar fastigheter nära dig.");
         btn.innerHTML = '<i class="ti ti-current-location" aria-hidden="true"></i> Nära mig';
@@ -6815,14 +6817,14 @@ let markerLayer = null;
 // Alla är ifound-röda. Har ägaren ett synligt önskepris får nålen en
 // prislapp med beloppet, så att den syns när man spanar över ett område.
 const NAL_PASSIV = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
-  <path d="M15 1C7.3 1 1 7.3 1 15C1 26 15 37 15 37S29 26 29 15C29 7.3 22.7 1 15 1Z" fill="#E3132C" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M15 1C7.3 1 1 7.3 1 15C1 26 15 37 15 37S29 26 29 15C29 7.3 22.7 1 15 1Z" fill="#B8233A" stroke="#FFFFFF" stroke-width="2"/>
   <circle cx="15" cy="15" r="5.5" fill="#FFFFFF"/>
 </svg>`;
 const NAL_HUS = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 64 78" aria-hidden="true">
-  <path d="M32 3C17.6 3 7 14.2 7 28C7 46.5 32 75 32 75S57 46.5 57 28C57 14.2 46.4 3 32 3Z" fill="#E3132C" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M32 3C17.6 3 7 14.2 7 28C7 46.5 32 75 32 75S57 46.5 57 28C57 14.2 46.4 3 32 3Z" fill="#B8233A" stroke="#FFFFFF" stroke-width="3"/>
   <polygon points="16,32 32,18 48,32" fill="#FFFFFF"/>
   <rect x="20" y="32" width="24" height="17" rx="1.5" fill="#FFFFFF"/>
-  <rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/>
+  <rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/>
 </svg>`;
 const NAL_UTHYRNING = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
   <path d="M15 1C7.3 1 1 7.3 1 15C1 26 15 37 15 37S29 26 29 15C29 7.3 22.7 1 15 1Z" fill="#2563eb" stroke="#FFFFFF" stroke-width="2"/>
@@ -6918,7 +6920,7 @@ function addClaimedMarkers() {
     const marker = L.marker([prop.lat, prop.lon], { icon, zIndexOffset: prop.pris ? 1100 : 1000 });
 
     const statusLabel = { passive: 'Ägare på ifound', sale: 'Till salu', rent: 'Uthyrning' }[prop.status] || 'Ägare på ifound';
-    const statusColor = { passive: '#E3132C', sale: '#E3132C', rent: '#2563eb' }[prop.status] || '#E3132C';
+    const statusColor = { passive: '#B8233A', sale: '#B8233A', rent: '#2563eb' }[prop.status] || '#B8233A';
 
     // Find matching PROP_DATA entry for image
     // Inga demobilder: en riktig fastighet får aldrig visas med någon annans hus.
@@ -6932,13 +6934,13 @@ function addClaimedMarkers() {
           </div>
         ` : `
           <div style="margin:-1px -1px 0;height:80px;background:linear-gradient(135deg,#1a2533,#2a1a08);border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;">
-            <svg width="32" height="40" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C" opacity=".6"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".8"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".8"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C" opacity=".6"/></svg>
+            <svg width="32" height="40" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A" opacity=".6"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".8"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".8"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A" opacity=".6"/></svg>
           </div>
         `}
         <div style="padding:12px 14px 14px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-size:10px;font-weight:700;color:${statusColor};text-transform:uppercase;letter-spacing:.08em;background:${statusColor}18;padding:2px 7px;border-radius:999px;">${statusLabel}</span>
-            ${prop.pris ? `<span style="font-size:12px;font-weight:700;color:var(--ink);">Önskepris ${kortPris(prop.pris)}</span>` : ''}
+            <span style="font-size:10px;font-weight:500;color:${statusColor};text-transform:uppercase;letter-spacing:.08em;background:${statusColor}18;padding:2px 7px;border-radius:999px;">${statusLabel}</span>
+            ${prop.pris ? `<span style="font-size:12px;font-weight:500;color:var(--ink);">Önskepris ${kortPris(prop.pris)}</span>` : ''}
           </div>
           <div class="beteckning" style="font-size:12px;color:var(--ink);margin-bottom:2px;">${escapeHtmlBasic(prop.name)}</div>
           <div style="font-size:11px;color:var(--ink-muted);margin-bottom:10px;">${prop.id === ownerId
@@ -6947,12 +6949,12 @@ function addClaimedMarkers() {
           <button onclick="openHusSida('${String(prop.id).replace(/[^A-Za-z0-9-]/g, "")}', '${String(prop.name).replace(/['"\\<>]/g, "")}')" class="btn-primary" style="width:100%;margin-bottom:10px;padding:9px 12px;font-size:13px;">Besök husets sida</button>
           <div style="display:flex;gap:0;border-top:0.5px solid #F3F4F6;padding-top:10px;">
             <div style="flex:1;text-align:center;">
-              <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1;">${prop.likes}</div>
+              <div style="font-size:17px;font-weight:500;color:var(--ink);line-height:1;">${prop.likes}</div>
               <div style="font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;">Gillar</div>
             </div>
             <div style="width:0.5px;background:var(--surface-2);"></div>
             <div style="flex:1;text-align:center;">
-              <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1;">${prop.interested}</div>
+              <div style="font-size:17px;font-weight:500;color:var(--ink);line-height:1;">${prop.interested}</div>
               <div style="font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;">Intresserade</div>
             </div>
           </div>
@@ -7672,7 +7674,7 @@ function drawWatchedAreas() {
       // Skarp kontur: heldragen linje, full täckning, raka hörn. Den mörka
       // kanten är smal och tät så att den ramar in i stället för att skugga.
       L.geoJSON(geo, { pane: "bevakningPane", interactive: false,
-        style: { color: "#141414", weight: 9, opacity: 1, lineJoin: "miter", fill: false } }).addTo(_bevakningLager);
+        style: { color: "#2F363B", weight: 9, opacity: 1, lineJoin: "miter", fill: false } }).addTo(_bevakningLager);
       // Fyllningen är ett mönster av sneda streck (se bevakningMonster).
       L.geoJSON(geo, { pane: "bevakningPane", interactive: false,
         style: { color: "#D99A3E", weight: 5, opacity: 1, lineJoin: "miter",
@@ -7834,7 +7836,7 @@ function onWatchDrawCreated(e) {
         <div style="width:48px;height:48px;border-radius:50%;background:var(--green-50);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
           <i class="ti ti-eye" style="font-size:24px;color:var(--green-600);"></i>
         </div>
-        <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;">${escapeHtmlBasic(namn)} bevakas</div>
+        <div style="font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px;">${escapeHtmlBasic(namn)} bevakas</div>
         <div style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px;">
           På Min sida ser du de mest gillade husen här och vad som hänt sedan du var inne senast.
         </div>
@@ -7861,13 +7863,13 @@ function bevakningarKortHtml() {
       <div style="padding:14px 0;border-top:1px solid var(--line, #E4E8DC);">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
           <div style="min-width:0;">
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--green-900);">${namn}</div>
+            <div style="font-family:var(--font-display);font-weight:500;font-size:16px;color:var(--green-900);">${namn}</div>
             <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
               <span style="font-family:var(--font-data);">${Number(b.fastigheter || 0).toLocaleString("sv-SE")}</span> fastigheter ·
               <span style="font-family:var(--font-data);">${Number(b.gillanden || 0).toLocaleString("sv-SE")}</span> gillanden
             </div>
           </div>
-          ${b.nya > 0 ? `<span style="flex-shrink:0;background:var(--honey-soft);color:var(--green-900);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;">${b.nya} ${b.nya === 1 ? "nytt gillande" : "nya gillanden"}</span>` : ""}
+          ${b.nya > 0 ? `<span style="flex-shrink:0;background:var(--honey-soft);color:var(--green-900);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500;">${b.nya} ${b.nya === 1 ? "nytt gillande" : "nya gillanden"}</span>` : ""}
         </div>
         ${topp.length ? `
           <div style="margin-top:10px;display:flex;flex-direction:column;gap:4px;">
@@ -7880,7 +7882,7 @@ function bevakningarKortHtml() {
           </div>` : `
           <div style="margin-top:8px;font-size:12px;color:var(--ink-muted);">Ingen har gillat något här ännu. Det syns här när någon gör det.</div>`}
         <div style="display:flex;gap:14px;margin-top:10px;">
-          <button onclick="openWatchedArea('${id}')" style="background:none;border:none;padding:0;font-size:12px;font-weight:600;color:var(--green-600);cursor:pointer;font-family:var(--font-body);">
+          <button onclick="openWatchedArea('${id}')" style="background:none;border:none;padding:0;font-size:12px;font-weight:500;color:var(--green-600);cursor:pointer;font-family:var(--font-body);">
             <i class="ti ti-map-2"></i> Visa på kartan
           </button>
           <button onclick="removeWatchedArea('${id}', '${namnJs}')" style="background:none;border:none;padding:0;font-size:12px;color:var(--ink-muted);cursor:pointer;font-family:var(--font-body);">
@@ -8461,11 +8463,11 @@ function mapSelectLocation(name, lat, lon, bbox, geojson) {
     if (window._areaHighlight) { window._areaHighlight.remove(); window._areaHighlight = null; }
     if (geojson) {
       window._areaHighlight = L.geoJSON(geojson, {
-        style: { color: '#E3132C', weight: 2.5, fillColor: '#E3132C', fillOpacity: 0.07, dashArray: '6,4', interactive: false }
+        style: { color: '#B8233A', weight: 2.5, fillColor: '#B8233A', fillOpacity: 0.07, dashArray: '6,4', interactive: false }
       }).addTo(map);
     } else {
       window._areaHighlight = L.rectangle(bounds, {
-        color: '#E3132C', weight: 2, fillColor: '#E3132C', fillOpacity: 0.06, dashArray: '6,4', interactive: false
+        color: '#B8233A', weight: 2, fillColor: '#B8233A', fillOpacity: 0.06, dashArray: '6,4', interactive: false
       }).addTo(map);
     }
 
@@ -8518,7 +8520,7 @@ function showMapAreaCard(areaName, bounds) {
     <!-- Header — always visible, click to toggle -->
     <div id="areaCardHeader" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;" onclick="toggleMapAreaCard()">
       <div>
-        <div style="font-size:13px;font-weight:600;color:var(--green-900);letter-spacing:-.02em;">${areaName}</div>
+        <div style="font-size:13px;font-weight:500;color:var(--green-900);letter-spacing:-.02em;">${areaName}</div>
         <div style="font-size:11px;color:#999;margin-top:1px;">${count ? count.toLocaleString('sv-SE') + ' fastigheter' : 'Område markerat'}</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
@@ -8542,10 +8544,10 @@ function showMapAreaCard(areaName, bounds) {
         `).join('')}
       </div>
       <div style="padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
-        <button onclick="closeMapAreaCard()" style="width:100%;padding:9px;border-radius:9px;background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;">
+        <button onclick="closeMapAreaCard()" style="width:100%;padding:9px;border-radius:9px;background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
           Utforska alla i ${areaName}
         </button>
-        <button id="followAreaBtn" onclick="bevakaSoktOmrade('${escapeHtmlBasic(String(areaName).replace(/['"\\]/g, ""))}')" style="width:100%;padding:8px;border-radius:9px;background:#fff;color:var(--ink-soft);border:0.5px solid rgba(17,24,39,.14);font-size:12px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <button id="followAreaBtn" onclick="bevakaSoktOmrade('${escapeHtmlBasic(String(areaName).replace(/['"\\]/g, ""))}')" style="width:100%;padding:8px;border-radius:9px;background:#fff;color:var(--ink-soft);border:0.5px solid rgba(17,24,39,.14);font-size:12px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
           <i class="ti ti-eye" aria-hidden="true"></i> Bevaka ${escapeHtmlBasic(areaName)}
         </button>
         <button onclick="closeMapAreaCard();startDrawWatch();" style="background:transparent;border:none;font-size:11.5px;color:var(--ink-muted);cursor:pointer;font-family:var(--font-body);text-decoration:underline;">
@@ -8677,8 +8679,8 @@ function openClaimModal(fastighet) {
     <div style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:440px;box-shadow:0 24px 64px rgba(0,0,0,.2);margin:auto 0;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
         <div>
-          <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Claima fastighet</div>
-          <div style="font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);">Verifiera ditt ägande</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Claima fastighet</div>
+          <div style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--ink);">Verifiera ditt ägande</div>
         </div>
         <button onclick="closeClaimModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--surface-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink-soft);">✕</button>
       </div>
@@ -8693,11 +8695,11 @@ function openClaimModal(fastighet) {
 
       <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
         <div>
-          <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Fullständigt namn</label>
+          <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Fullständigt namn</label>
           <input id="claim-name" class="input" placeholder="Anna Lindqvist" value="${forNamn}" style="width:100%;" />
         </div>
         <div>
-          <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Personnummer</label>
+          <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Personnummer</label>
           <input id="claim-pnr" class="input" placeholder="YYYYMMDD-XXXX" maxlength="13" style="width:100%;font-family:monospace;letter-spacing:.05em;" />
           <div style="font-size:11px;color:var(--ink-muted);margin-top:5px;">Används endast för att verifiera ägandet mot fastighetsregistret.</div>
         </div>
@@ -8709,18 +8711,18 @@ function openClaimModal(fastighet) {
       </div>
 
       <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:-6px;">Hur vill du synas?</div>
+        <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:-6px;">Hur vill du synas?</div>
         ${[
           { id:'vis-private', val:'private', label:'Privat', desc:'Bara du ser statistiken. Syns inte utåt.' },
           { id:'vis-public',  val:'public',  label:'Synlig', desc:'Din profil och bilder syns för besökare.' },
           { id:'vis-sale',    val:'sale',    label:'Till salu eller uthyrning', desc:'Visa pris och ta emot intresse direkt.' },
         ].map((o,i) => `
-          <div id="vo-${o.val}" onclick="selectClaimVis('${o.val}')" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:11px;border:1.5px solid ${i===0?'#E3132C':'rgba(17,24,39,.08)'};background:${i===0?'rgba(227,19,44,.03)':'#fff'};cursor:pointer;">
-            <div id="radio-${o.val}" style="width:18px;height:18px;border-radius:50%;border:2px solid ${i===0?'#E3132C':'rgba(17,24,39,.18)'};flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${i===0?'#E3132C':'transparent'};">
+          <div id="vo-${o.val}" onclick="selectClaimVis('${o.val}')" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:11px;border:1.5px solid ${i===0?'#B8233A':'rgba(17,24,39,.08)'};background:${i===0?'rgba(227,19,44,.03)':'#fff'};cursor:pointer;">
+            <div id="radio-${o.val}" style="width:18px;height:18px;border-radius:50%;border:2px solid ${i===0?'#B8233A':'rgba(17,24,39,.18)'};flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${i===0?'#B8233A':'transparent'};">
               ${i===0?'<div style="width:6px;height:6px;border-radius:50%;background:#fff;"></div>':''}
             </div>
             <div>
-              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;">${o.label}</div>
+              <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px;">${o.label}</div>
               <div style="font-size:11px;color:var(--ink-muted);line-height:1.5;">${o.desc}</div>
             </div>
           </div>
@@ -8728,7 +8730,7 @@ function openClaimModal(fastighet) {
       </div>
 
       <div style="background:var(--surface-2);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
-        <div style="font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">Bevis för ägandet <span style="font-weight:400;color:var(--ink-muted);">— valfritt nu, kan laddas upp senare</span></div>
+        <div style="font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:4px;">Bevis för ägandet <span style="font-weight:400;color:var(--ink-muted);">— valfritt nu, kan laddas upp senare</span></div>
         
         ${bevisValjareHtml("claimBevis")}
       </div>
@@ -8741,7 +8743,7 @@ function openClaimModal(fastighet) {
         </span>
       </label>
 
-      <button id="submitClaimBtn" onclick="submitClaim()" style="width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;letter-spacing:-.01em;">
+      <button id="submitClaimBtn" onclick="submitClaim()" style="width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;letter-spacing:-.01em;">
         Skicka ansökan
       </button>
 
@@ -8769,10 +8771,10 @@ function selectClaimVis(val) {
     const radio = document.getElementById('radio-' + v);
     if (!el || !radio) return;
     if (v === val) {
-      el.style.borderColor = '#E3132C';
+      el.style.borderColor = '#B8233A';
       el.style.background = 'rgba(227,19,44,.03)';
-      radio.style.borderColor = '#E3132C';
-      radio.style.background = '#E3132C';
+      radio.style.borderColor = '#B8233A';
+      radio.style.background = '#B8233A';
       radio.innerHTML = '<div style="width:6px;height:6px;border-radius:50%;background:#fff;"></div>';
     } else {
       el.style.borderColor = 'rgba(17,24,39,.08)';
@@ -8853,7 +8855,7 @@ function renderInterestMessages() {
         <i class="ti ti-message" style="font-size:16px;color:var(--accent);" aria-hidden="true"></i>
       </div>
       <div style="flex:1;">
-        <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:3px;">${m.parcel}</div>
+        <div style="font-size:12px;font-weight:500;color:var(--accent);margin-bottom:3px;">${m.parcel}</div>
         <div style="font-size:13px;color:var(--ink-soft);line-height:1.5;">&ldquo;${m.message}&rdquo;</div>
         <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">${new Date(m.sentAt).toLocaleDateString('sv-SE')} · Anonymt</div>
       </div>
@@ -8965,7 +8967,7 @@ function adminBostadHtml(a, uid) {
   const knapp = (onclick, txt) => `<button onclick="${onclick}" style="padding:4px 9px;border-radius:7px;border:0.5px solid var(--clay);background:#fff;color:var(--clay);font-size:11px;cursor:pointer;font-family:var(--font-body);">${txt}</button>`;
   return `
     <div style="margin-top:8px;padding:9px 11px;background:#fff;border:0.5px solid var(--hairline);border-radius:8px;">
-      ${a.rubrik ? `<div style="font-weight:600;color:var(--ink);font-size:12.5px;">${escapeHtmlBasic(a.rubrik)}</div>` : ""}
+      ${a.rubrik ? `<div style="font-weight:500;color:var(--ink);font-size:12.5px;">${escapeHtmlBasic(a.rubrik)}</div>` : ""}
       ${a.beskrivning ? `<div style="color:var(--ink-soft);font-size:12px;line-height:1.55;margin-top:3px;white-space:pre-wrap;word-wrap:break-word;">${escapeHtmlBasic(a.beskrivning)}</div>` : ""}
       ${uid && (a.rubrik || a.beskrivning) ? `<div style="margin-top:6px;">${knapp(`adminTaBortInnehall('${uid}','${a.id}','text')`, "Ta bort texten")}</div>` : ""}
       ${bilder.length ? `
@@ -8997,7 +8999,7 @@ async function openAdminAnvandare(uid) {
   const ar_jag = k.id === KONTO?.id;
   const sektion = (rubrik, lista, rad, tom) => `
     <div style="margin-top:16px;">
-      <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">${rubrik} <span style="color:var(--ink-muted);font-weight:400;">(${lista.length})</span></div>
+      <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:6px;">${rubrik} <span style="color:var(--ink-muted);font-weight:400;">(${lista.length})</span></div>
       ${lista.length ? `<div style="display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto;">${lista.map(rad).join("")}</div>`
         : `<div style="font-size:12px;color:var(--ink-muted);">${tom}</div>`}
     </div>`;
@@ -9006,7 +9008,7 @@ async function openAdminAnvandare(uid) {
   overlay.firstElementChild.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
       <div>
-        <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink);">${escapeHtmlBasic(k.namn || "—")}
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--ink);">${escapeHtmlBasic(k.namn || "—")}
           ${k.ar_admin ? `<span style="font-size:10px;background:var(--green-100);color:var(--green-800);border-radius:999px;padding:2px 8px;vertical-align:middle;">admin</span>` : ""}
           ${k.blockerad ? `<span style="font-size:10px;background:var(--clay);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle;">blockerad</span>` : ""}
         </div>
@@ -9021,8 +9023,8 @@ async function openAdminAnvandare(uid) {
       <button id="aaNamn" class="btn-ghost" style="font-size:12px;padding:7px 12px;"><i class="ti ti-pencil"></i> Ändra namn</button>
       ${ar_jag ? "" : k.blockerad
         ? `<button id="aaBlock" class="btn-ghost" style="font-size:12px;padding:7px 12px;"><i class="ti ti-lock-open"></i> Häv blockering</button>`
-        : `<button id="aaBlock" style="font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid var(--clay);background:#fff;color:var(--clay);cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="ti ti-ban"></i> Blockera</button>`}
-      ${ar_jag ? "" : `<button id="aaTaBort" style="font-size:12px;padding:7px 12px;border-radius:10px;border:none;background:var(--clay);color:#fff;cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="ti ti-trash"></i> Ta bort kontot</button>`}
+        : `<button id="aaBlock" style="font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid var(--clay);background:#fff;color:var(--clay);cursor:pointer;font-family:var(--font-body);font-weight:500;"><i class="ti ti-ban"></i> Blockera</button>`}
+      ${ar_jag ? "" : `<button id="aaTaBort" style="font-size:12px;padding:7px 12px;border-radius:10px;border:none;background:var(--clay);color:#fff;cursor:pointer;font-family:var(--font-body);font-weight:500;"><i class="ti ti-trash"></i> Ta bort kontot</button>`}
     </div>
 
     ${sektion("Ägarskap", k.agarskap || [], a => `
@@ -9165,14 +9167,14 @@ function renderAdmin() {
   const ruta = (lbl, val, sub, varning) => `
     <div style="background:#fff;border:0.5px solid ${varning ? "var(--clay)" : "rgba(17,24,39,.08)"};border-radius:13px;padding:16px 18px;">
       <div style="font-size:11px;color:var(--ink-muted);font-weight:500;">${lbl}</div>
-      <div style="font-size:26px;font-weight:700;color:${varning ? "var(--clay)" : "var(--ink)"};margin-top:4px;line-height:1;font-family:var(--font-display);">${val}</div>
+      <div style="font-size:26px;font-weight:500;color:${varning ? "var(--clay)" : "var(--ink)"};margin-top:4px;line-height:1;font-family:var(--font-display);">${val}</div>
       ${sub ? `<div style="font-size:11.5px;color:var(--ink-muted);margin-top:5px;">${sub}</div>` : ""}
     </div>`;
 
   const overviewHtml = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
       <div>
-        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink);">Översikt</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--ink);">Översikt</div>
         <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">Riktiga siffror från servern.</div>
       </div>
       ${uppdatera}
@@ -9195,7 +9197,7 @@ function renderAdmin() {
   const usersHtml = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
       <div>
-        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink);">Användare</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--ink);">Användare</div>
         <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">${konton ? konton.length + " konton · klicka på ett konto för att se och hantera det" : ""}</div>
       </div>
       ${uppdatera}
@@ -9204,12 +9206,12 @@ function renderAdmin() {
     <div style="background:#fff;border:0.5px solid rgba(17,24,39,.08);border-radius:14px;overflow:auto;">
       <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px;">
         <thead><tr style="text-align:left;color:var(--ink-muted);font-size:11px;">
-          ${["Namn", "E-post", "Skapat", "Senast inloggad", "Fastighet", "Gillar", "Intressen", "Meddelanden", "Områden"].map(h => `<th style="padding:11px 12px;font-weight:600;border-bottom:0.5px solid var(--hairline);">${h}</th>`).join("")}
+          ${["Namn", "E-post", "Skapat", "Senast inloggad", "Fastighet", "Gillar", "Intressen", "Meddelanden", "Områden"].map(h => `<th style="padding:11px 12px;font-weight:500;border-bottom:0.5px solid var(--hairline);">${h}</th>`).join("")}
         </tr></thead>
         <tbody>
           ${konton.map(k => `
             <tr onclick="openAdminAnvandare('${escapeHtmlBasic(k.id)}')" style="border-bottom:0.5px solid var(--hairline);cursor:pointer;${k.blockerad ? "background:#FDF1EE;" : ""}" onmouseover="this.style.background='var(--green-50)'" onmouseout="this.style.background='${k.blockerad ? "#FDF1EE" : ""}'">
-              <td style="padding:10px 12px;font-weight:600;color:var(--ink);">${escapeHtmlBasic(k.namn || "—")}${k.ar_admin ? ` <span style="font-size:10px;background:var(--green-100);color:var(--green-800);border-radius:999px;padding:1px 7px;margin-left:4px;">admin</span>` : ""}${k.blockerad ? ` <span style="font-size:10px;background:var(--clay);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;">blockerad</span>` : ""}</td>
+              <td style="padding:10px 12px;font-weight:500;color:var(--ink);">${escapeHtmlBasic(k.namn || "—")}${k.ar_admin ? ` <span style="font-size:10px;background:var(--green-100);color:var(--green-800);border-radius:999px;padding:1px 7px;margin-left:4px;">admin</span>` : ""}${k.blockerad ? ` <span style="font-size:10px;background:var(--clay);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;">blockerad</span>` : ""}</td>
               <td style="padding:10px 12px;color:var(--ink-soft);">${escapeHtmlBasic(k.email || "")}</td>
               <td style="padding:10px 12px;color:var(--ink-soft);white-space:nowrap;">${fmtDag(k.skapad)}</td>
               <td style="padding:10px 12px;color:var(--ink-soft);white-space:nowrap;">${fmtTid(k.senast_inloggad)}</td>
@@ -9226,7 +9228,7 @@ function renderAdmin() {
   const moderationHtml = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <div>
-        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink);">Meddelanden</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--ink);">Meddelanden</div>
         <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">De senaste 100, nyast först.</div>
       </div>
       ${uppdatera}
@@ -9264,7 +9266,7 @@ function renderAdmin() {
           ${n.meddelande ? `<div style="font-size:12.5px;color:var(--ink);margin-top:8px;padding:8px 11px;background:var(--surface-2);border-radius:8px;line-height:1.55;">${escapeHtmlBasic(n.meddelande)}</div>` : ""}
           <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
             <button onclick="adminHanteraAnmalan('${n.id}','avfardad')" style="padding:7px 12px;border-radius:9px;border:0.5px solid var(--hairline);background:var(--surface);font-size:12.5px;cursor:pointer;font-family:var(--font-body);">Avfärda — ägaren stämmer</button>
-            <button onclick="adminHanteraAnmalan('${n.id}','atgardad')" style="padding:7px 12px;border-radius:9px;border:none;background:var(--clay);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body);">Återkalla ägarskapet</button>
+            <button onclick="adminHanteraAnmalan('${n.id}','atgardad')" style="padding:7px 12px;border-radius:9px;border:none;background:var(--clay);color:#fff;font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Återkalla ägarskapet</button>
           </div>
         </div>`).join("")}
     </div>` : "";
@@ -9283,7 +9285,7 @@ function renderAdmin() {
           ${adminBostadHtml({ rubrik: n.rubrik, beskrivning: n.beskrivning, bilder: n.bilder })}
           <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
             <button onclick="adminHanteraInnehall('${n.id}','avfardad')" style="padding:7px 12px;border-radius:9px;border:0.5px solid var(--hairline);background:var(--surface);font-size:12.5px;cursor:pointer;font-family:var(--font-body);">Avfärda — innehållet är okej</button>
-            <button onclick="adminHanteraInnehall('${n.id}','atgardad')" style="padding:7px 12px;border-radius:9px;border:none;background:var(--clay);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body);">Ta bort text och bilder</button>
+            <button onclick="adminHanteraInnehall('${n.id}','atgardad')" style="padding:7px 12px;border-radius:9px;border:none;background:var(--clay);color:#fff;font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Ta bort text och bilder</button>
           </div>
         </div>`).join("")}
     </div>` : "";
@@ -9307,7 +9309,7 @@ function renderAdmin() {
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div>
               <div style="font-family:var(--font-data);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--ink);">${c.prop}</div>
-              <div style="font-size:13px;color:var(--ink);margin-top:5px;font-weight:600;">${c.name}</div>
+              <div style="font-size:13px;color:var(--ink);margin-top:5px;font-weight:500;">${c.name}</div>
               <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${c.pnr} · ${u.email}</div>
               <div style="font-size:11.5px;color:var(--ink-muted);margin-top:5px;">
                 Synlighet: ${c.visibility || "—"} · Inskickad ${new Date(c.submittedAt).toLocaleDateString("sv-SE")}${a.intygat ? " · har intygat ägande" : ""}
@@ -9323,12 +9325,12 @@ function renderAdmin() {
             </div>
             <div style="display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
               ${a.bevis_sokvag ? `<button onclick="adminOppnaBevis('${a.id}')" style="padding:8px 12px;border-radius:9px;border:0.5px solid var(--hairline);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);"><i class="ti ti-eye"></i> Öppna dokument</button>` : ""}
-              ${a.status !== "rejected" && a.niva < 1 ? `<button onclick="adminKontrollera('${a.id}')" style="padding:8px 12px;border-radius:9px;border:0.5px solid var(--green-600);background:var(--green-50);color:var(--green-800);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body);"><i class="ti ti-shield-check"></i> Dokument kontrollerat</button>` : ""}
+              ${a.status !== "rejected" && a.niva < 1 ? `<button onclick="adminKontrollera('${a.id}')" style="padding:8px 12px;border-radius:9px;border:0.5px solid var(--green-600);background:var(--green-50);color:var(--green-800);font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);"><i class="ti ti-shield-check"></i> Dokument kontrollerat</button>` : ""}
               ${done
-                ? `<span style="font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:${c.status === "verified" ? "var(--green-100)" : "#FDE7E3"};color:${c.status === "verified" ? "var(--green-800)" : "#9B3A22"};">
+                ? `<span style="font-size:11.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:${c.status === "verified" ? "var(--green-100)" : "#FDE7E3"};color:${c.status === "verified" ? "var(--green-800)" : "#9B3A22"};">
                      ${c.status === "verified" ? "Godkänd" : "Avslagen"}
                    </span>`
-                : `<button onclick="decideClaim('${a.id}','verified')" style="padding:8px 14px;border-radius:9px;border:none;background:var(--green-600);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body);">Godkänn</button>
+                : `<button onclick="decideClaim('${a.id}','verified')" style="padding:8px 14px;border-radius:9px;border:none;background:var(--green-600);color:#fff;font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Godkänn</button>
                    <button onclick="decideClaim('${a.id}','rejected')" style="padding:8px 14px;border-radius:9px;border:0.5px solid var(--hairline);background:transparent;color:var(--ink-soft);font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Avslå</button>`}
             </div>
           </div>
@@ -9352,9 +9354,9 @@ function renderAdmin() {
     <div style="min-height:100vh;background:var(--page-bg);">
       <nav style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--ink);border-bottom:0.5px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:50;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <svg width="18" height="23" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-          <span style="font-size:18px;font-weight:700;letter-spacing:-.04em;color:#fff;font-family:var(--font-body);">i<em style="font-style:normal;color:var(--accent);">found</em></span>
-          <span style="font-size:10px;font-weight:700;background:rgba(227,19,44,.25);color:var(--accent);border-radius:999px;padding:3px 9px;letter-spacing:.08em;">ADMIN</span>
+          <svg width="18" height="23" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
+          <span style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:#fff;font-family:var(--font-body);">i<em style="font-style:normal;color:var(--accent);">found</em></span>
+          <span style="font-size:10px;font-weight:500;background:rgba(227,19,44,.25);color:var(--accent);border-radius:999px;padding:3px 9px;letter-spacing:.08em;">ADMIN</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:12px;color:rgba(255,255,255,.4);">${escapeHtmlBasic(KONTO?.email || "")}</span>
@@ -9367,10 +9369,10 @@ function renderAdmin() {
         <div style="width:200px;min-height:calc(100vh - 56px);background:#fff;border-right:0.5px solid rgba(17,24,39,.08);padding:16px 10px;flex-shrink:0;">
           ${tabs.map(t=>`
             <button id="tab-${t.id}" onclick="switchAdminTab('${t.id}')"
-              style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:none;background:${adminTab===t.id?'#FDECEA':'transparent'};color:${adminTab===t.id?'#E3132C':'#6B7280'};font-size:13px;font-weight:${adminTab===t.id?'600':'500'};cursor:pointer;font-family:var(--font-body);margin-bottom:2px;text-align:left;">
+              style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:none;background:${adminTab===t.id?'#FDECEA':'transparent'};color:${adminTab===t.id?'#B8233A':'#6B7280'};font-size:13px;font-weight:${adminTab===t.id?'600':'500'};cursor:pointer;font-family:var(--font-body);margin-bottom:2px;text-align:left;">
               <i class="ti ${t.icon}" style="font-size:17px;" aria-hidden="true"></i>
               ${t.label}
-              ${t.id==='claims' && _att ? `<span style="margin-left:auto;font-size:10px;font-weight:700;background:#FEF2F2;color:#dc2626;border-radius:999px;padding:1px 6px;">${_att}</span>` : ''}
+              ${t.id==='claims' && _att ? `<span style="margin-left:auto;font-size:10px;font-weight:500;background:#FEF2F2;color:#dc2626;border-radius:999px;padding:1px 6px;">${_att}</span>` : ''}
             </button>
           `).join('')}
         </div>
@@ -9394,7 +9396,7 @@ function switchAdminTab(tab) {
   document.querySelectorAll('[id^="tab-"]').forEach(btn => {
     const id = btn.id.replace('tab-','');
     btn.style.background = id === tab ? '#FDECEA' : 'transparent';
-    btn.style.color = id === tab ? '#E3132C' : '#6B7280';
+    btn.style.color = id === tab ? '#B8233A' : '#6B7280';
     btn.style.fontWeight = id === tab ? '600' : '500';
   });
 }
@@ -9449,10 +9451,10 @@ function switchBrokerTab(tab) {
   const fLogin = document.getElementById('bLoginForm');
   const fReg   = document.getElementById('bRegForm');
   if (!tLogin) return;
-  tLogin.style.background = isLogin  ? '#E3132C' : 'transparent';
+  tLogin.style.background = isLogin  ? '#B8233A' : 'transparent';
   tLogin.style.color      = isLogin  ? '#fff' : 'rgba(255,255,255,.5)';
   tLogin.style.fontWeight = isLogin  ? '600' : '500';
-  tReg.style.background   = !isLogin ? '#E3132C' : 'transparent';
+  tReg.style.background   = !isLogin ? '#B8233A' : 'transparent';
   tReg.style.color        = !isLogin ? '#fff' : 'rgba(255,255,255,.5)';
   tReg.style.fontWeight   = !isLogin ? '600' : '500';
   fLogin.style.display    = isLogin  ? 'flex' : 'none';
@@ -9466,33 +9468,33 @@ function renderBrokerWelcome() {
         <div style="width:100%;max-width:400px;">
           <div style="text-align:center;margin-bottom:32px;">
             <div style="display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;">
-              <svg width="22" height="27" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-              <span style="font-size:22px;font-weight:700;letter-spacing:-.04em;color:#fff;">i<em style="font-style:normal;color:var(--accent);">found</em></span>
+              <svg width="22" height="27" viewBox="0 0 64 78" fill="none"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
+              <span style="font-size:22px;font-weight:500;letter-spacing:-.02em;color:#fff;">i<em style="font-style:normal;color:var(--accent);">found</em></span>
             </div>
-            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(227,19,44,.15);border:1px solid rgba(227,19,44,.3);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;margin-bottom:16px;">
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(227,19,44,.15);border:1px solid rgba(227,19,44,.3);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:500;letter-spacing:.06em;margin-bottom:16px;">
               <i class="ti ti-building" style="font-size:12px;" aria-hidden="true"></i> MÄKLARPORTAL
             </div>
-            <div style="font-size:24px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-bottom:8px;">Logga in</div>
+            <div style="font-size:24px;font-weight:500;letter-spacing:-.02em;color:#fff;margin-bottom:8px;">Logga in</div>
             <div style="font-size:13px;color:rgba(255,255,255,.4);">Hantera dina objekt och leads</div>
           </div>
 
           <!-- Tab switcher -->
           <div style="display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:3px;margin-bottom:16px;">
-            <button id="bTabLogin" onclick="switchBrokerTab('login')" style="flex:1;padding:8px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);">Logga in</button>
+            <button id="bTabLogin" onclick="switchBrokerTab('login')" style="flex:1;padding:8px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Logga in</button>
             <button id="bTabReg"   onclick="switchBrokerTab('reg')"   style="flex:1;padding:8px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,.5);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);">Skapa konto</button>
           </div>
 
           <!-- Login form -->
           <div id="bLoginForm" style="display:flex;flex-direction:column;gap:14px;">
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">E-post</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">E-post</label>
               <input id="brokerEmail" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="din@maklarfirma.se" />
             </div>
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Lösenord</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Lösenord</label>
               <input id="brokerPass" type="password" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="••••••••" />
             </div>
-            <button id="brokerLoginBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;">
+            <button id="brokerLoginBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
               Logga in
             </button>
             <div style="font-size:11px;color:rgba(255,255,255,.25);text-align:center;">Demo: maklare@fastighetsbyran.se / demo2025</div>
@@ -9501,22 +9503,22 @@ function renderBrokerWelcome() {
           <!-- Register form -->
           <div id="bRegForm" style="display:none;flex-direction:column;gap:14px;">
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Namn</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Namn</label>
               <input id="bRegName" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="Anna Lindqvist" />
             </div>
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Mäklarfirma</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Mäklarfirma</label>
               <input id="bRegFirm" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="Fastighetsbyrån AB" />
             </div>
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">E-post</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">E-post</label>
               <input id="bRegEmail" type="email" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="anna@maklarfirma.se" />
             </div>
             <div>
-              <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Lösenord</label>
+              <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:6px;">Lösenord</label>
               <input id="bRegPass" type="password" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="Min 6 tecken" />
             </div>
-            <button id="brokerRegBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;">
+            <button id="brokerRegBtn" style="width:100%;padding:13px;border-radius:11px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
               Skapa mäklarkonto
             </button>
             <div style="font-size:11px;color:rgba(255,255,255,.25);text-align:center;">Kontot aktiveras inom 24h efter verifiering.</div>
@@ -9590,9 +9592,9 @@ function renderBrokerDashboard() {
     <div style="min-height:100vh;background:#0F1117;font-family:var(--font-body);">
       <nav style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(255,255,255,.03);border-bottom:0.5px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:50;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <svg width="18" height="23" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#E3132C"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#E3132C"/></svg>
-          <span style="font-size:18px;font-weight:700;letter-spacing:-.04em;color:#fff;">i<em style="font-style:normal;color:var(--accent);">found</em></span>
-          <span style="font-size:10px;font-weight:700;background:rgba(227,19,44,.2);color:var(--accent);border-radius:999px;padding:3px 9px;letter-spacing:.08em;">MÄKLARE</span>
+          <svg width="18" height="23" viewBox="0 0 64 78" fill="none" aria-hidden="true"><path d="M32 4C18 4 8 15 8 28C8 46 32 74 32 74S56 46 56 28C56 15 46 4 32 4Z" fill="#B8233A"/><polygon points="16,32 32,18 48,32" fill="white" opacity=".95"/><rect x="20" y="32" width="24" height="17" rx="1.5" fill="white" opacity=".95"/><rect x="27" y="37" width="10" height="12" rx="1" fill="#B8233A"/></svg>
+          <span style="font-size:18px;font-weight:500;letter-spacing:-.02em;color:#fff;">i<em style="font-style:normal;color:var(--accent);">found</em></span>
+          <span style="font-size:10px;font-weight:500;background:rgba(227,19,44,.2);color:var(--accent);border-radius:999px;padding:3px 9px;letter-spacing:.08em;">MÄKLARE</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <button onclick="navigate('feed')" style="font-size:12px;color:rgba(255,255,255,.45);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:5px;">
@@ -9602,7 +9604,7 @@ function renderBrokerDashboard() {
             <i class="ti ti-map-2" style="font-size:14px;" aria-hidden="true"></i> Karta
           </button>
           <div style="width:1px;height:20px;background:rgba(255,255,255,.1);"></div>
-          <div style="width:32px;height:32px;border-radius:50%;background:rgba(227,19,44,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);">${broker.logo}</div>
+          <div style="width:32px;height:32px;border-radius:50%;background:rgba(227,19,44,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--accent);">${broker.logo}</div>
           <button onclick="clearSession();navigate('brokerWelcome');" style="font-size:12px;color:rgba(255,255,255,.35);background:transparent;border:none;cursor:pointer;font-family:var(--font-body);">Logga ut</button>
         </div>
       </nav>
@@ -9610,8 +9612,8 @@ function renderBrokerDashboard() {
       <div style="max-width:900px;margin:0 auto;padding:28px 20px 60px;">
 
         <div style="margin-bottom:28px;">
-          <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Välkommen</div>
-          <div style="font-size:26px;font-weight:700;letter-spacing:-.04em;color:#fff;">${broker.name}</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Välkommen</div>
+          <div style="font-size:26px;font-weight:500;letter-spacing:-.02em;color:#fff;">${broker.name}</div>
           <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:3px;">${broker.firm}</div>
         </div>
 
@@ -9627,7 +9629,7 @@ function renderBrokerDashboard() {
               <div style="width:36px;height:36px;border-radius:9px;background:rgba(227,19,44,.15);display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
                 <i class="ti ${s.icon}" style="font-size:17px;color:var(--accent);" aria-hidden="true"></i>
               </div>
-              <div style="font-size:26px;font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1;">${s.num}</div>
+              <div style="font-size:26px;font-weight:500;letter-spacing:-.02em;color:#fff;line-height:1;">${s.num}</div>
               <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:4px;">${s.lbl}</div>
             </div>
           `).join('')}
@@ -9635,8 +9637,8 @@ function renderBrokerDashboard() {
 
         <!-- Listings header -->
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-          <div style="font-size:16px;font-weight:600;letter-spacing:-.03em;color:#fff;">Mina objekt</div>
-          <button id="addListingBtn" style="display:flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:600;font-family:var(--font-body);cursor:pointer;">
+          <div style="font-size:16px;font-weight:500;letter-spacing:-.02em;color:#fff;">Mina objekt</div>
+          <button id="addListingBtn" style="display:flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:500;font-family:var(--font-body);cursor:pointer;">
             <i class="ti ti-plus" aria-hidden="true"></i> Lägg till objekt
           </button>
         </div>
@@ -9648,19 +9650,19 @@ function renderBrokerDashboard() {
               <img src="${l.img}" style="width:72px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
               <div style="flex:1;min-width:0;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                  <div style="font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.address}</div>
-                  <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;flex-shrink:0;${l.status === 'active' ? 'background:rgba(22,163,74,.15);color:#4ade80;' : 'background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);'}">${l.status === 'active' ? 'Aktiv' : 'Utkast'}</span>
+                  <div style="font-size:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.address}</div>
+                  <span style="font-size:10px;font-weight:500;padding:2px 8px;border-radius:999px;flex-shrink:0;${l.status === 'active' ? 'background:rgba(22,163,74,.15);color:#4ade80;' : 'background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);'}">${l.status === 'active' ? 'Aktiv' : 'Utkast'}</span>
                 </div>
                 <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:8px;">${l.area} · ${l.type} · ${l.sqm} kvm · ${l.price}</div>
                 <div style="display:flex;gap:14px;">
                   <span style="font-size:11px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:4px;"><i class="ti ti-heart" style="font-size:12px;" aria-hidden="true"></i> ${l.likes}</span>
                   <span style="font-size:11px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:4px;"><i class="ti ti-star" style="font-size:12px;" aria-hidden="true"></i> ${l.interested}</span>
                   <span style="font-size:11px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:4px;"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i> ${l.views}</span>
-                  ${l.messages ? `<span style="font-size:11px;color:var(--accent);display:flex;align-items:center;gap:4px;font-weight:600;"><i class="ti ti-message" style="font-size:12px;" aria-hidden="true"></i> ${l.messages} nya</span>` : ''}
+                  ${l.messages ? `<span style="font-size:11px;color:var(--accent);display:flex;align-items:center;gap:4px;font-weight:500;"><i class="ti ti-message" style="font-size:12px;" aria-hidden="true"></i> ${l.messages} nya</span>` : ''}
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
-                <button onclick="brokerViewMessages('${l.id}')" style="padding:7px 14px;border-radius:8px;border:0.5px solid rgba(255,255,255,.12);background:transparent;font-size:12px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">Se detaljer</button>
+                <button onclick="brokerViewMessages('${l.id}')" style="padding:7px 14px;border-radius:8px;border:0.5px solid rgba(255,255,255,.12);background:transparent;font-size:12px;font-weight:500;color:#fff;cursor:pointer;font-family:var(--font-body);white-space:nowrap;">Se detaljer</button>
                 <button onclick="brokerEditListing('${l.id}')" style="padding:7px 14px;border-radius:8px;border:0.5px solid rgba(255,255,255,.08);background:transparent;font-size:12px;color:rgba(255,255,255,.4);cursor:pointer;font-family:var(--font-body);white-space:nowrap;">Redigera</button>
               </div>
             </div>
@@ -9668,7 +9670,7 @@ function renderBrokerDashboard() {
         </div>
 
         <!-- Messages inbox -->
-        <div style="font-size:16px;font-weight:600;letter-spacing:-.03em;color:#fff;margin-bottom:16px;">Senaste meddelanden</div>
+        <div style="font-size:16px;font-weight:500;letter-spacing:-.02em;color:#fff;margin-bottom:16px;">Senaste meddelanden</div>
         <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;">
           ${[
             { obj:"Laröd 44", msg:"Hej! Vi är mycket intresserade av fastigheten. Är det möjligt att boka en visning?", time:"Idag 09:14" },
@@ -9681,11 +9683,11 @@ function renderBrokerDashboard() {
                 <i class="ti ti-user" style="font-size:16px;color:var(--accent);" aria-hidden="true"></i>
               </div>
               <div style="flex:1;min-width:0;">
-                <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:3px;">${m.obj}</div>
+                <div style="font-size:12px;font-weight:500;color:var(--accent);margin-bottom:3px;">${m.obj}</div>
                 <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"${m.msg}"</div>
                 <div style="font-size:11px;color:rgba(255,255,255,.25);margin-top:4px;">${m.time} · Anonymt</div>
               </div>
-              <button onclick="toast('Svara — kommer snart!')" style="padding:6px 12px;border-radius:8px;border:0.5px solid rgba(255,255,255,.12);background:transparent;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;font-family:var(--font-body);flex-shrink:0;align-self:center;">Svara</button>
+              <button onclick="toast('Svara — kommer snart!')" style="padding:6px 12px;border-radius:8px;border:0.5px solid rgba(255,255,255,.12);background:transparent;font-size:11px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;font-family:var(--font-body);flex-shrink:0;align-self:center;">Svara</button>
             </div>
           `).join('')}
         </div>
@@ -9706,19 +9708,19 @@ function renderBrokerAddListing() {
         <button onclick="navigate('broker')" style="display:flex;align-items:center;gap:7px;background:transparent;border:none;color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;font-family:var(--font-body);">
           <i class="ti ti-arrow-left" aria-hidden="true"></i> Tillbaka
         </button>
-        <div style="font-size:14px;font-weight:600;color:#fff;">Lägg till objekt</div>
+        <div style="font-size:14px;font-weight:500;color:#fff;">Lägg till objekt</div>
         <div style="width:60px;"></div>
       </nav>
 
       <div style="max-width:620px;margin:0 auto;padding:32px 20px 80px;">
-        <div style="font-size:22px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-bottom:4px;">Nytt objekt</div>
+        <div style="font-size:22px;font-weight:500;letter-spacing:-.02em;color:#fff;margin-bottom:4px;">Nytt objekt</div>
         <div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:28px;">Fyll i uppgifterna nedan. Du kan redigera när som helst.</div>
 
         <div style="display:flex;flex-direction:column;gap:16px;">
 
           <!-- Bilder -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;">Bilder</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:4px;">Bilder</div>
             <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px;">Första bilden blir huvudbild. Max 20 bilder.</div>
             <div id="imagePreview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
               ${["https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=200&q=60",
@@ -9726,7 +9728,7 @@ function renderBrokerAddListing() {
                  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=200&q=60"].map((src,i) => `
                 <div style="position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;">
                   <img src="${src}" style="width:100%;height:100%;object-fit:cover;" />
-                  ${i===0?'<div style="position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;">HUVUDBILD</div>':''}
+                  ${i===0?'<div style="position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:500;padding:2px 6px;border-radius:4px;">HUVUDBILD</div>':''}
                 </div>
               `).join('')}
               <label style="border:1.5px dashed rgba(255,255,255,.15);border-radius:8px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:4px;">
@@ -9739,7 +9741,7 @@ function renderBrokerAddListing() {
 
           <!-- Fastighetsuppgifter -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;">Fastighetsuppgifter</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:14px;">Fastighetsuppgifter</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               ${[
                 {lbl:"Adress", ph:"Storgatan 12", full:true},
@@ -9755,7 +9757,7 @@ function renderBrokerAddListing() {
                 {lbl:"Månadsavgift", ph:"—"},
               ].map(f => `
                 <div style="${f.full?'grid-column:1/-1;':''}">
-                  <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
+                  <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
                   <input style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="${f.ph}" />
                 </div>
               `).join('')}
@@ -9764,20 +9766,20 @@ function renderBrokerAddListing() {
 
           <!-- Beskrivning -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;">Beskrivning</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:14px;">Beskrivning</div>
             <textarea style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;min-height:140px;resize:vertical;line-height:1.7;" placeholder="Beskriv fastigheten utförligt — läge, skick, renoveringar, trädgård, närmiljö..."></textarea>
           </div>
 
           <!-- Planritning -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;">Planritning</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:4px;">Planritning</div>
             <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px;">Ladda upp planritning som PDF eller bild.</div>
             <label id="planLabel" style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1.5px dashed rgba(255,255,255,.15);border-radius:10px;padding:16px;cursor:pointer;">
               <div style="width:40px;height:40px;border-radius:9px;background:rgba(227,19,44,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <i class="ti ti-file-upload" style="font-size:19px;color:var(--accent);" aria-hidden="true"></i>
               </div>
               <div>
-                <div style="font-size:13px;font-weight:600;color:#fff;" id="planName">Klicka för att ladda upp</div>
+                <div style="font-size:13px;font-weight:500;color:#fff;" id="planName">Klicka för att ladda upp</div>
                 <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;">PDF, JPG eller PNG · Max 10 MB</div>
               </div>
               <input id="planInput" type="file" accept=".pdf,image/*" style="display:none;" />
@@ -9786,7 +9788,7 @@ function renderBrokerAddListing() {
 
           <!-- Visning -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;">Visning</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:14px;">Visning</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               ${[
                 {lbl:"Datum", ph:"2025-09-15", type:"date"},
@@ -9795,7 +9797,7 @@ function renderBrokerAddListing() {
                 {lbl:"Övrigt om visning", ph:"Parkering finns längs Storgatan", full:true},
               ].map(f => `
                 <div style="${f.full?'grid-column:1/-1;':''}">
-                  <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
+                  <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
                   <input type="${f.type||'text'}" style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="${f.ph}" />
                 </div>
               `).join('')}
@@ -9804,11 +9806,11 @@ function renderBrokerAddListing() {
 
           <!-- Ansvarig mäklare -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;">Ansvarig mäklare</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:14px;">Ansvarig mäklare</div>
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;border:0.5px solid rgba(255,255,255,.08);">
-              <div style="width:44px;height:44px;border-radius:50%;background:rgba(227,19,44,.2);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--accent);flex-shrink:0;">${broker.logo}</div>
+              <div style="width:44px;height:44px;border-radius:50%;background:rgba(227,19,44,.2);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:var(--accent);flex-shrink:0;">${broker.logo}</div>
               <div style="flex:1;">
-                <div style="font-size:14px;font-weight:600;color:#fff;">${broker.name}</div>
+                <div style="font-size:14px;font-weight:500;color:#fff;">${broker.name}</div>
                 <div style="font-size:12px;color:rgba(255,255,255,.4);">${broker.firm}</div>
               </div>
               <button onclick="toast('Byt mäklare — kommer snart!')" style="padding:6px 12px;border-radius:7px;border:0.5px solid rgba(255,255,255,.12);background:transparent;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;font-family:var(--font-body);">Byt</button>
@@ -9819,7 +9821,7 @@ function renderBrokerAddListing() {
                 {lbl:"E-post", ph:"anna@fastighetsbyraan.se"},
               ].map(f => `
                 <div>
-                  <label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
+                  <label style="display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35);margin-bottom:5px;">${f.lbl}</label>
                   <input style="width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;font-size:13px;font-family:var(--font-body);color:#fff;outline:none;" placeholder="${f.ph}" />
                 </div>
               `).join('')}
@@ -9828,7 +9830,7 @@ function renderBrokerAddListing() {
 
           <!-- Synlighet -->
           <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;">
-            <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;">Synlighet</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:4px;">Synlighet</div>
             <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px;">Hur ska objektet visas på ifound?</div>
             <div style="display:flex;flex-direction:column;gap:8px;" id="visibilityOpts">
               ${[
@@ -9836,12 +9838,12 @@ function renderBrokerAddListing() {
                 {val:"active", lbl:"Till salu",   desc:"Visar pris, visningsdatum och kontaktformulär."},
                 {val:"passive",lbl:"Passiv",       desc:"Syns på kartan utan att aktivt marknadsföra."},
               ].map((o,i) => `
-                <div onclick="brokerSelVis(this,'${o.val}')" data-vis="${o.val}" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:10px;border:1.5px solid ${i===0?'#E3132C':'rgba(255,255,255,.1)'};background:${i===0?'rgba(227,19,44,.08)':'transparent'};cursor:pointer;">
-                  <div style="width:17px;height:17px;border-radius:50%;border:2px solid ${i===0?'#E3132C':'rgba(255,255,255,.2)'};flex-shrink:0;margin-top:1px;background:${i===0?'#E3132C':'transparent'};display:flex;align-items:center;justify-content:center;">
+                <div onclick="brokerSelVis(this,'${o.val}')" data-vis="${o.val}" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:10px;border:1.5px solid ${i===0?'#B8233A':'rgba(255,255,255,.1)'};background:${i===0?'rgba(227,19,44,.08)':'transparent'};cursor:pointer;">
+                  <div style="width:17px;height:17px;border-radius:50%;border:2px solid ${i===0?'#B8233A':'rgba(255,255,255,.2)'};flex-shrink:0;margin-top:1px;background:${i===0?'#B8233A':'transparent'};display:flex;align-items:center;justify-content:center;">
                     ${i===0?'<div style="width:5px;height:5px;border-radius:50%;background:#fff;"></div>':''}
                   </div>
                   <div>
-                    <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;">${o.lbl}</div>
+                    <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:2px;">${o.lbl}</div>
                     <div style="font-size:11px;color:rgba(255,255,255,.35);">${o.desc}</div>
                   </div>
                 </div>
@@ -9849,7 +9851,7 @@ function renderBrokerAddListing() {
             </div>
           </div>
 
-          <button id="publishBtn" style="width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+          <button id="publishBtn" style="width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
             <i class="ti ti-send" aria-hidden="true"></i> Publicera objekt
           </button>
           <button onclick="navigate('broker')" style="width:100%;padding:12px;border-radius:12px;border:0.5px solid rgba(255,255,255,.1);background:transparent;font-size:13px;color:rgba(255,255,255,.4);font-family:var(--font-body);cursor:pointer;">
@@ -9881,10 +9883,10 @@ function brokerSelVis(el, val) {
     const radio = opt.querySelector('div');
     if (radio) { radio.style.borderColor = 'rgba(255,255,255,.2)'; radio.style.background = 'transparent'; radio.innerHTML = ''; }
   });
-  el.style.borderColor = '#E3132C';
+  el.style.borderColor = '#B8233A';
   el.style.background = 'rgba(227,19,44,.08)';
   const radio = el.querySelector('div');
-  if (radio) { radio.style.borderColor = '#E3132C'; radio.style.background = '#E3132C'; radio.innerHTML = '<div style="width:5px;height:5px;border-radius:50%;background:#fff;"></div>'; }
+  if (radio) { radio.style.borderColor = '#B8233A'; radio.style.background = '#B8233A'; radio.innerHTML = '<div style="width:5px;height:5px;border-radius:50%;background:#fff;"></div>'; }
 }
 
 function brokerViewMessages(id) {
